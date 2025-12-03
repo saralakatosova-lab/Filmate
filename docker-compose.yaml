@@ -1,0 +1,12 @@
+services:
+  mysql:
+    image: mysql:8.4.2
+    enviroment:
+      MYSQL_ROOT_PASSWORD: attender
+      MYSQL_DATABASE: attender
+      MYSQL_USER: attender
+      MYSQL_PASSWORD: attender
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
