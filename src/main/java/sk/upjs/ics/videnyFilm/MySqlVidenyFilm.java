@@ -1,4 +1,15 @@
 package sk.upjs.ics.videnyFilm;
 
-public class MySqlVidenyFilm {
+import org.springframework.jdbc.core.JdbcOperations;
+
+public class MySqlVidenyFilm implements VidenyFilmDao{
+    private final JdbcOperations jdbcOperations;
+    public MySqlVidenyFilm(JdbcOperations jdbcOperations) {
+        this.jdbcOperations = jdbcOperations;
+    }
+
+    @Override
+    public boolean findByFilmId(long filmId) {
+        return false;
+    }
 }

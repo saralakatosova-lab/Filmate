@@ -1,4 +1,4 @@
-package sk.upjs.ics;
+package sk.upjs.ics.videnyFilm;
 
 import lombok.Data;
 

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="250.0" prefWidth="450.0" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <HBox alignment="CENTER_LEFT" fillHeight="false" prefHeight="34.0" prefWidth="420.0" spacing="20.0">
+         <children>
+          <Button fx:id="spatButton" mnemonicParsing="false" onAction="#spatActionButton" text="Späť" />
+            <Label alignment="CENTER" prefHeight="18.0" prefWidth="312.0" text="Vyberte si zoznam" />
+         </children>
+      </HBox>
+      <ScrollPane fx:id="zoznamVBox" prefHeight="200.0" prefWidth="200.0">
+         <content>
+            <VBox prefHeight="200.0" prefWidth="404.0" spacing="10.0">
+               <padding>
+                  <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+               </padding>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </children>
+   <padding>
+      <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
+   </padding>
+</VBox>

@@ -1,17 +1,30 @@
 package sk.upjs.ics;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+public class Main extends Application {
+    @Override
+    public void start(Stage stage) throws Exception {
+        var loader = new FXMLLoader(getClass().getResource("View.fxml"));
+        Parent rootPane = loader.load();
+
+        var scene = new Scene(rootPane);
+        stage.setTitle("Moje zoznamy");
+        stage.setScene(scene);
+        stage.show();
+    }
+
+    // WARNING: This main is used for running the app from terminal using `mvn javafx:run`.
+    // This main will not work when running from IntelliJ IDEA, hence use IDELauncher.java instead.
+    // Explanation: The issue is the Java 9+ module system that JavaFX requires.
+    // However, modules are a nightmare to get working with maven, hence we do not use them at this moment.
+    // As a dirty but effective hack we can use another main method that calls this one.
+    // Hence, you should rather run IDELauncher.java
+    public static void main(String[] args) {
+        launch(args);
     }
 }

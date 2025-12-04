@@ -1,4 +1,59 @@
 package sk.upjs.ics.pouzivatel;
 
-public class MySqlPouzivatelDao {
+import org.springframework.jdbc.core.JdbcOperations;
+import org.springframework.jdbc.core.ResultSetExtractor;
+import sk.upjs.ics.exceptions.NotFoundException;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class MySqlPouzivatelDao implements PouzivatelDao {
+    private final JdbcOperations jdbcOperations;
+    public MySqlPouzivatelDao(JdbcOperations jdbcOperations) {
+        this.jdbcOperations = jdbcOperations;
+    }
+
+    private final ResultSetExtractor<List<Pouzivatel>> resultSetExtractor = rs -> {
+        var pouzivatelia = new ArrayList<Pouzivatel>();
+        while (rs.next()) {
+            var pouzivatel = Pouzivatel.fromResultSet(rs);
+            pouzivatelia.add(pouzivatel);
+        }
+        return pouzivatelia;
+    };
+
+    private final String selectPouzivatelQuery = "SELECT id, username FROM pouzivatel";
+
+    @Override
+    public Pouzivatel vytvorPouzivatela(Long id, String username, String heslo) {
+        jdbcOperations.update(
+                "INSERT INTO pouzivatel(id, username, heslo) VALUES (?, ?, ?)",
+                id,
+                username,
+                heslo
+        );
+        Pouzivatel p = new Pouzivatel();
+        p.setId(id);
+        p.setUsername(username);
+        return p;
+    }
+
+    @Override
+    public Pouzivatel findById(long id) {
+        var pouzivatel = jdbcOperations.query(selectPouzivatelQuery + " WHERE id = ?", resultSetExtractor, id);
+        if (pouzivatel == null || pouzivatel.isEmpty()) {
+            throw new NotFoundException("User with id " + id + " not found.");
+        }
+        return pouzivatel.getFirst();
+    }
+
+    @Override
+    public List<Pouzivatel> findAll() {
+        return jdbcOperations.query(selectPouzivatelQuery, resultSetExtractor);
+    }
+
+    @Override
+    public Long vyberNajvacsieId() {
+        return jdbcOperations.queryForObject("SELECT MAX(id) FROM pouzivatel WHERE id > 0", Long.class);
+    }
 }

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.effect.Blend?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="640.0" prefWidth="480.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.ics.film.FilmyVZoznameViewController">
+   <children>
+      <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="0.0" prefWidth="480.0" VBox.vgrow="NEVER">
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+         <cursor>
+            <Cursor fx:constant="HAND" />
+         </cursor>
+         <items>
+          <Button fx:id="zdielatZoznamButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#zdielatZoznamActionButton" text="Zdieľať zoznam" textAlignment="CENTER">
+               <effect>
+                  <Blend />
+               </effect>
+            </Button>
+            <Button fx:id="spatButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#spatActionButton" text="Späť" />
+         </items>
+      </ToolBar>
+      <Label fx:id="nazovZoznamuLabel" prefWidth="480.0" text="Názov zoznamu">
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </Label>
+      <Label fx:id="popisLabel" prefWidth="480.0" text="Popis">
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </Label>
+      <ScrollPane prefHeight="200.0" prefWidth="200.0" vbarPolicy="ALWAYS" VBox.vgrow="ALWAYS">
+         <content>
+            <VBox fx:id="filmyVBox" prefHeight="599.0" prefWidth="463.0">
+               <children>
+                  <CheckBox fx:id="oznacienieCheckBox" mnemonicParsing="false" onAction="#oznacenieCheckBoxAction" text="CheckBox" visible="false" />
+               </children></VBox>
+         </content>
+      </ScrollPane>
+   </children>
+</VBox>
