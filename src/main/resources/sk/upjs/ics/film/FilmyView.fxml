@@ -30,7 +30,7 @@
       </ToolBar>
       <ScrollPane prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
          <content>
-            <ListView fx:id="databazaFilmovListView" onMouseClicked="#zoznamyListViewMouseClicked" prefHeight="564.0" prefWidth="464.0" />
+            <ListView fx:id="databazaFilmovListView" prefHeight="564.0" prefWidth="464.0" />
          </content>
       </ScrollPane>
       <ToolBar maxHeight="-Infinity" maxWidth="1.7976931348623157E308" nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" prefWidth="480.0" VBox.vgrow="NEVER">

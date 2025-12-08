@@ -1,9 +1,11 @@
 package sk.upjs.ics.pouzivatel;
 
 import lombok.Data;
+import sk.upjs.ics.videnyFilm.VidenyFilm;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.List;
 
 @Data
 public class Pouzivatel {

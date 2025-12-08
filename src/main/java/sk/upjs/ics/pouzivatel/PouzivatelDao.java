@@ -4,9 +4,9 @@ import java.util.List;
 
 public interface PouzivatelDao {
     //create, read, update, delete
-    Pouzivatel vytvorPouzivatela(Long id, String username, String heslo);
+    void vytvorPouzivatela(Long id, String username, String heslo);
+    Long vyberNajvacsieId();
     Pouzivatel findById(long id);
     List<Pouzivatel> findAll();
-    Long vyberNajvacsieId();
 
 }

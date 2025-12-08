@@ -12,7 +12,7 @@ public class ZoznamyModel {
     private final ZoznamFilmovDao zoznamFilmovDao = Factory.INSTANCE.getZoznamFilmovDao();
 
 
-    private Property<ObservableList<ZoznamFilmov>> zoznamy = new SimpleListProperty<>();
+    private final Property<ObservableList<ZoznamFilmov>> zoznamy = new SimpleListProperty<>();
 
     public Property<ObservableList<ZoznamFilmov>> zoznamyProperty(){
         return zoznamy;

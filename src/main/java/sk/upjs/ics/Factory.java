@@ -1,6 +1,8 @@
 package sk.upjs.ics;
 
 import com.mysql.cj.jdbc.MysqlDataSource;
+import lombok.Getter;
+import lombok.Setter;
 import org.springframework.jdbc.core.JdbcOperations;
 import org.springframework.jdbc.core.JdbcTemplate;
 import sk.upjs.ics.film.FilmDao;
@@ -8,10 +10,11 @@ import sk.upjs.ics.film.MySqlFilmDao;
 import sk.upjs.ics.pouzivatel.MySqlPouzivatelDao;
 import sk.upjs.ics.pouzivatel.PouzivatelDao;
 import sk.upjs.ics.security.AuthDao;
-import sk.upjs.ics.security.MySqlSecurityDao;
+import sk.upjs.ics.security.MySqlAuthDao;
 import sk.upjs.ics.videnyFilm.MySqlVidenyFilm;
 import sk.upjs.ics.videnyFilm.VidenyFilmDao;
 import sk.upjs.ics.zoznamFilmov.MySqlZoznamFilmovDao;
+import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
 import sk.upjs.ics.zoznamFilmov.ZoznamFilmovDao;
 
 public enum Factory {
@@ -89,7 +92,7 @@ public enum Factory {
         if (authDao == null) {
             synchronized (lock) {
                 if (authDao == null) {
-                    authDao = new MySqlSecurityDao(getMysqlJdbcOperations());
+                    authDao = new MySqlAuthDao(getMysqlJdbcOperations());
                 }
             }
         }

@@ -23,10 +23,10 @@
             <PasswordField fx:id="hesloPasswordField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="290.0" />
          </children>
       </HBox>
+      <Label fx:id="nespravneHesloLabel" />
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
          <children>
             <CheckBox fx:id="novyPouzivatelCheckbox" mnemonicParsing="false" onAction="#novyPouzivatelActionCheckbox" text="Nový používateľ?" />
-            <Label fx:id="nespravneHesloLabel" />
          </children>
       </HBox>
       <Button fx:id="prihlasenieButton" mnemonicParsing="false" onAction="#prihlasenieActionButton" text="Prihlásiť sa" />

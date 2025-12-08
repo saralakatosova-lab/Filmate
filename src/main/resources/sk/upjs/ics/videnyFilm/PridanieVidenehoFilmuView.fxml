@@ -10,22 +10,22 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="250.0" prefWidth="450.0" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="250.0" prefWidth="450.0" spacing="10.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.ics.videnyFilm.PridanieVidenehoFilmuViewController">
    <children>
       <HBox prefHeight="25.0" prefWidth="430.0" spacing="20.0">
          <children>
             <Label text="Dátum pozretia" />
-            <DatePicker fx:id="datumPozretiaDatePicker" onAction="#datumPozretiaDatePickerAction" />
+            <DatePicker fx:id="datumPozretiaDatePicker" />
          </children>
       </HBox>
       <HBox prefHeight="25.0" prefWidth="430.0" spacing="20.0">
          <children>
             <Label text="Hodnotenie" />
-            <CheckBox fx:id="Hodnotenie1" mnemonicParsing="false" onAction="#Hodnotenie1Action" />
-            <CheckBox fx:id="Hodnotenie2" mnemonicParsing="false" onAction="#Hodnotenie2Action" />
-            <CheckBox fx:id="Hodnotenie3" mnemonicParsing="false" onAction="#Hodnotenie3Action" />
-            <CheckBox fx:id="Hodnotenie4" mnemonicParsing="false" onAction="#Hodnotenie4Action" />
-            <CheckBox fx:id="Hodnotenie5" mnemonicParsing="false" onAction="#Hodnotenie5Action" />
+            <CheckBox fx:id="Hodnotenie1" mnemonicParsing="false" />
+            <CheckBox fx:id="Hodnotenie2" mnemonicParsing="false" />
+            <CheckBox fx:id="Hodnotenie3" mnemonicParsing="false" />
+            <CheckBox fx:id="Hodnotenie4" mnemonicParsing="false" />
+            <CheckBox fx:id="Hodnotenie5" mnemonicParsing="false" />
          </children>
       </HBox>
       <Label text="Poznámky" />

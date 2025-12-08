@@ -25,17 +25,18 @@ public class MySqlPouzivatelDao implements PouzivatelDao {
     private final String selectPouzivatelQuery = "SELECT id, username FROM pouzivatel";
 
     @Override
-    public Pouzivatel vytvorPouzivatela(Long id, String username, String heslo) {
+    public void vytvorPouzivatela(Long id, String username, String heslo) {
         jdbcOperations.update(
                 "INSERT INTO pouzivatel(id, username, heslo) VALUES (?, ?, ?)",
                 id,
                 username,
                 heslo
         );
-        Pouzivatel p = new Pouzivatel();
-        p.setId(id);
-        p.setUsername(username);
-        return p;
+    }
+
+    @Override
+    public Long vyberNajvacsieId() {
+        return jdbcOperations.queryForObject("SELECT MAX(id) FROM pouzivatel WHERE id > 0", Long.class);
     }
 
     @Override
@@ -50,10 +51,5 @@ public class MySqlPouzivatelDao implements PouzivatelDao {
     @Override
     public List<Pouzivatel> findAll() {
         return jdbcOperations.query(selectPouzivatelQuery, resultSetExtractor);
-    }
-
-    @Override
-    public Long vyberNajvacsieId() {
-        return jdbcOperations.queryForObject("SELECT MAX(id) FROM pouzivatel WHERE id > 0", Long.class);
     }
 }

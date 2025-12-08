@@ -10,6 +10,7 @@ import javafx.scene.control.Label;
 import org.springframework.security.crypto.bcrypt.BCrypt;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.pouzivatel.PouzivatelDao;
+import sk.upjs.ics.videnyFilm.VidenyFilmDao;
 
 import javax.naming.AuthenticationException;
 
@@ -17,6 +18,7 @@ public class LoginViewController {
 
     private final AuthDao authDao = Factory.INSTANCE.getAuthDao();
     private final PouzivatelDao pouzivatelDao = Factory.INSTANCE.getPouzivatelDao();
+    private final VidenyFilmDao videnyFilmDao = Factory.INSTANCE.getVidenyFilmDao();
 
 
     @FXML
@@ -42,7 +44,14 @@ public class LoginViewController {
     @FXML
     void prihlasenieActionButton(ActionEvent event) {
         if(novyPouzivatelCheckbox.isSelected()){
-            var aktualnyPouzivatel = new AktualnyPouzivatel();
+            AktualnyPouzivatel aktualnyPouzivatel;
+            try {
+                aktualnyPouzivatel = authDao.authenticateUsername(usernameTextField.getText());
+            } catch (AuthenticationException e) {
+                nespravneHesloLabel.setText(e.getMessage());
+                return;
+            }
+
             var najvacsieId = pouzivatelDao.vyberNajvacsieId();
             if(najvacsieId!=null){
                 aktualnyPouzivatel.setId(najvacsieId+1);
@@ -52,13 +61,16 @@ public class LoginViewController {
 
             aktualnyPouzivatel.setUsername(usernameTextField.getText());
 
-            var userWithPassword = new AktualnyPouzivatelSHeslom();
-            userWithPassword.setAktualnyPouzivatel(aktualnyPouzivatel);
+            var aktualnyPouzivatelSHeslom = new AktualnyPouzivatelSHeslom();
+            aktualnyPouzivatelSHeslom.setAktualnyPouzivatel(aktualnyPouzivatel);
             var salt = BCrypt.gensalt();
             var heslo = BCrypt.hashpw(hesloPasswordField.getText(),salt);
-            userWithPassword.setHeslo(heslo);
+            aktualnyPouzivatelSHeslom.setHeslo(heslo);
             pouzivatelDao.vytvorPouzivatela(aktualnyPouzivatel.getId(), aktualnyPouzivatel.getUsername(), heslo);
+
             Auth.INSTANCE.setAktualnyPouzivatel(aktualnyPouzivatel);
+            Auth.INSTANCE.getAktualnyPouzivatel().setVideneFilmy(videnyFilmDao.findVideneFilmyPouzivatela(aktualnyPouzivatel.getId()));
+
             nespravneHesloLabel.getScene().getWindow().hide();
 
         }else {
@@ -72,7 +84,10 @@ public class LoginViewController {
                 nespravneHesloLabel.setText(e.getMessage());
                 return;
             }
+
             Auth.INSTANCE.setAktualnyPouzivatel(aktualnyPouzivatel);
+            Auth.INSTANCE.getAktualnyPouzivatel().setVideneFilmy(videnyFilmDao.findVideneFilmyPouzivatela(aktualnyPouzivatel.getId()));
+
             nespravneHesloLabel.getScene().getWindow().hide();
         }
     }

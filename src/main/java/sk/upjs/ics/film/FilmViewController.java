@@ -2,20 +2,22 @@ package sk.upjs.ics.film;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 import sk.upjs.ics.Factory;
-import sk.upjs.ics.pouzivatel.PouzivatelDao;
-import sk.upjs.ics.security.Auth;
-import sk.upjs.ics.videnyFilm.VidenyFilmDao;
-import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
-import sk.upjs.ics.zoznamFilmov.ZoznamFilmovDao;
+
+import java.io.IOException;
 
 public class FilmViewController {
 
     private final FilmDao filmDao = Factory.INSTANCE.getFilmDao();
+
+    private final FilmModel filmModel = new FilmModel();
 
     @FXML
     private Button databazaFilmovButton;
@@ -35,31 +37,93 @@ public class FilmViewController {
     @FXML
     void mojeZoznamyActionButton(ActionEvent event) {
         // otvori okno moje zoznamy
-        // toto okno zavrie
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/View.fxml"));
 
+        Parent pane;
+        try {
+            pane = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException("Nepodarilo sa nacitat View.fxml", e);
+        }
+
+        var scene = new Scene(pane);
+        var stage = new Stage();
+
+        mojeZoznamyButton.getScene().getWindow().hide();
+        stage.setTitle("Moje zoznamy");
+
+        stage.setScene(scene);
+
+        stage.show();
     }
 
     @FXML
     void statistikaActionButton(ActionEvent event) {
-        // otvori okno statistika, toto okno zavrie
+        //spusti okno statistikaView
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/StatistikaView.fxml"));
 
+        Parent pane;
+        try {
+            pane = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException("Nepodarilo sa nacitat StatistikaView.fxml", e);
+        }
+
+        var scene = new Scene(pane);
+        var stage = new Stage();
+
+        statistikaButton.getScene().getWindow().hide();
+        stage.setTitle("Štatistika");
+
+        stage.setScene(scene);
+
+        stage.show();
     }
 
     @FXML
     void videneFilmyActionButton(ActionEvent event) {
-        // otvori okno videnefilmyView, toto okno zavrie
+        // spusti okno videneFilmyView
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/VideneFilmyView.fxml"));
 
+        Parent pane;
+        try {
+            pane = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException("Nepodarilo sa nacitat VideneFilmyView.fxml", e);
+        }
+
+        var scene = new Scene(pane);
+        var stage = new Stage();
+        videneFilmyButton.getScene().getWindow().hide();
+        stage.setTitle("Videné filmy");
+
+        stage.setScene(scene);
+        stage.show();
     }
 
-    @FXML
-    void zoznamyListViewMouseClicked(MouseEvent event) {
-        // po kliknuti na polozku zoznamu zobrazi okno filmyvzoznameView, toto okno zavrie
+    private void nacitajFilmy() {
+        var zoznamFilmovPage = filmDao.findAll();
+        filmModel.setPage(zoznamFilmovPage);
     }
 
     @FXML
     void initialize(){
         databazaFilmovButton.setDisable(true);
-        //nacita do listView vsetky filmy, ktore su ulozene v tabulke filmy --- findAll
-    }
 
+        databazaFilmovListView.setCellFactory(param -> new ListCell<>() {
+            @Override
+            protected void updateItem(Film item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                    setGraphic(null);
+                } else {
+                    setText(item.getNazov() + "     dĺžka filmu: " + item.getDlzkaFilmu() + "     rok vydania: " + item.getRokVydania());
+                }
+            }
+        });
+
+        databazaFilmovListView.itemsProperty().bindBidirectional(filmModel.zoznamyProperty());
+        nacitajFilmy();
+    }
 }
