@@ -174,16 +174,12 @@ public class Controller {
     void zoznamyListViewMouseClicked(MouseEvent event) {
         if (event.getClickCount() == 2) {
             var aktualnyZoznam = zoznamyListView.getSelectionModel().getSelectedItem();
-            //nacitajVideneFilmyPouzivatela(Auth.INSTANCE.getAktualnyPouzivatel().getId());
 
             aktualnyZoznam.setZoznamFilmov(filmDao.najdiVsetkyZoZoznamu(aktualnyZoznam.getId()));
             nacitajFilmyVZozname(aktualnyZoznam);
         }
     }
 
-//    private void nacitajVideneFilmyPouzivatela(Long id){
-//        Auth.INSTANCE.getAktualnyPouzivatel().setVideneFilmy(videnyFilmDao.findVideneFilmyPouzivatela(id));
-//    }
 
     private void nacitajFilmyVZozname(ZoznamFilmov aktualnyZoznamFilmov){
         // nacita okno filmyVZoznameView
@@ -212,7 +208,7 @@ public class Controller {
     }
 
     private void nacitajZoznamy() {
-        var zoznamFilmovPage = zoznamFilmovDao.findAllById(Auth.INSTANCE.getAktualnyPouzivatel().getId());
+        var zoznamFilmovPage = zoznamFilmovDao.findAllZobrazenePouzivatelom(Auth.INSTANCE.getAktualnyPouzivatel().getId());
         zoznamyModel.setPage(zoznamFilmovPage);
     }
 

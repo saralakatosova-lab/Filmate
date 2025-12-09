@@ -6,6 +6,7 @@ import sk.upjs.ics.pouzivatel.Pouzivatel;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 @Data
@@ -14,6 +15,7 @@ public class ZoznamFilmov {
     private String nazov;
     private String popis;
     private List<Film> zoznamFilmov;
+    private List<Pouzivatel> zoznamPouzivatelov;
 
     public static ZoznamFilmov fromResultSet(ResultSet rs) throws SQLException {
         return fromResultSet(rs, "");
@@ -29,7 +31,8 @@ public class ZoznamFilmov {
         zoznam.setId(id);
         zoznam.setNazov(rs.getString(aliasPrefix+"nazov"));
         zoznam.setPopis(rs.getString(aliasPrefix+"popis"));
-        zoznam.setZoznamFilmov(null);
+        zoznam.setZoznamFilmov(new ArrayList<>());
+        zoznam.setZoznamPouzivatelov(new ArrayList<>());
         return zoznam;
     }
 }

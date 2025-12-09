@@ -3,8 +3,10 @@ package sk.upjs.ics.film;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import lombok.Getter;
+import sk.upjs.ics.Factory;
 import sk.upjs.ics.security.Auth;
 import sk.upjs.ics.videnyFilm.VidenyFilm;
+import sk.upjs.ics.videnyFilm.VidenyFilmDao;
 import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
 
 import java.util.HashMap;
@@ -17,12 +19,15 @@ public class FilmyVZoznameModel {
     @Getter
     private ZoznamFilmov zf = null;
     private final Map<Film, BooleanProperty> videnyFilm = new HashMap<>();
+    private final VidenyFilmDao videnyFilmDao = Factory.INSTANCE.getVidenyFilmDao();
+    private boolean novyFilm;
+
 
     public void nacitaj(ZoznamFilmov aktualnyZoznamFilmov) {
         this.zf = aktualnyZoznamFilmov;
 
         Set<Long> videneIds = new HashSet<>();
-        for (VidenyFilm vf : Auth.INSTANCE.getAktualnyPouzivatel().getVideneFilmy()) {
+        for (VidenyFilm vf : videnyFilmDao.findVideneFilmyPouzivatela(Auth.INSTANCE.getAktualnyPouzivatel().getId())) {
             videneIds.add(vf.getFilm().getId());
         }
 

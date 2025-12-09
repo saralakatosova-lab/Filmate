@@ -5,8 +5,6 @@ import javafx.beans.property.SimpleListProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import sk.upjs.ics.Factory;
-import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
-import sk.upjs.ics.zoznamFilmov.ZoznamFilmovDao;
 
 import java.util.List;
 

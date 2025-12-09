@@ -69,8 +69,6 @@ public class LoginViewController {
             pouzivatelDao.vytvorPouzivatela(aktualnyPouzivatel.getId(), aktualnyPouzivatel.getUsername(), heslo);
 
             Auth.INSTANCE.setAktualnyPouzivatel(aktualnyPouzivatel);
-            Auth.INSTANCE.getAktualnyPouzivatel().setVideneFilmy(videnyFilmDao.findVideneFilmyPouzivatela(aktualnyPouzivatel.getId()));
-
             nespravneHesloLabel.getScene().getWindow().hide();
 
         }else {
@@ -86,7 +84,6 @@ public class LoginViewController {
             }
 
             Auth.INSTANCE.setAktualnyPouzivatel(aktualnyPouzivatel);
-            Auth.INSTANCE.getAktualnyPouzivatel().setVideneFilmy(videnyFilmDao.findVideneFilmyPouzivatela(aktualnyPouzivatel.getId()));
 
             nespravneHesloLabel.getScene().getWindow().hide();
         }

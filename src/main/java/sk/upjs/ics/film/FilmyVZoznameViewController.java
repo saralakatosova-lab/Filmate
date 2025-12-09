@@ -49,6 +49,7 @@ public class FilmyVZoznameViewController {
         } catch (IOException e) {
             throw new RuntimeException("Nepodarilo sa nacitat NovyFilmView.fxml", e);
         }
+        var controller = (NovyFilmViewController) loader.getController();
 
         var scene = new Scene(pane);
         var stage = new Stage();
@@ -59,7 +60,10 @@ public class FilmyVZoznameViewController {
 
         stage.showAndWait();
 
-        nacitaj(model.getZf());
+        if(controller.isJeUlozene()){
+            nacitaj(model.getZf());
+        }
+
     }
 
     @FXML

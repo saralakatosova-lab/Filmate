@@ -9,6 +9,4 @@ import java.util.List;
 public class AktualnyPouzivatel {
     private Long id;
     private String username;
-    private List<VidenyFilm> videneFilmy;
-
 }
