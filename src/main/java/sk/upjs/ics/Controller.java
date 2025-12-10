@@ -224,6 +224,7 @@ public class Controller {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        nacitajTemu(scene);
 
         // this will disable the main window while the "Log in" window is open
         stage.initModality(Modality.APPLICATION_MODAL);
@@ -261,5 +262,24 @@ public class Controller {
         nacitajZoznamy();
         mojeZoznamyButton.setDisable(true);
     }
+
+    private void nacitajTemu(Scene scena){
+        scena.getStylesheets().clear();
+        if (Auth.INSTANCE.getAktualnyPouzivatel().getTema() == 0){
+            scena.getStylesheets().add("css");
+        }else{
+            scena.getStylesheets().add("css");
+        }
+    }
+
+    private void nacitajJazyk(Scene scena){
+        scena.getStylesheets().clear();
+        if (Auth.INSTANCE.getAktualnyPouzivatel().getJazyk() == 0){
+            scena.getStylesheets().add(".css");
+        }else{
+            scena.getStylesheets().add(".css");
+        }
+    }
+
 
 }

@@ -40,13 +40,23 @@ public class MySqlPouzivatelDao implements PouzivatelDao {
     }
 
     @Override
-    public Pouzivatel findById(long id) {
-        var pouzivatel = jdbcOperations.query(selectPouzivatelQuery + " WHERE id = ?", resultSetExtractor, id);
-        if (pouzivatel == null || pouzivatel.isEmpty()) {
-            throw new NotFoundException("User with id " + id + " not found.");
-        }
-        return pouzivatel.getFirst();
+    public int ziskajTemuPouzivatela(Long id) {
+        return jdbcOperations.queryForObject("SELECT motiv FROM pouzivatel"+"")
     }
+
+    @Override
+    public int ziskajJazykPouzivatela(Long id) {
+        return 0;
+    }
+
+//    @Override
+//    public Pouzivatel findById(long id) {
+//        var pouzivatel = jdbcOperations.query(selectPouzivatelQuery + " WHERE id = ?", resultSetExtractor, id);
+//        if (pouzivatel == null || pouzivatel.isEmpty()) {
+//            throw new NotFoundException("User with id " + id + " not found.");
+//        }
+//        return pouzivatel.getFirst();
+//    }
 
     @Override
     public List<Pouzivatel> findAll() {

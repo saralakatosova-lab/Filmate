@@ -3,9 +3,7 @@ package sk.upjs.ics.videnyFilm;
 import org.springframework.jdbc.core.JdbcOperations;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import sk.upjs.ics.film.Film;
-import sk.upjs.ics.pouzivatel.Pouzivatel;
 import sk.upjs.ics.security.Auth;
-import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,10 +14,13 @@ public class MySqlVidenyFilm implements VidenyFilmDao{
         this.jdbcOperations = jdbcOperations;
     }
 
-    private final String selectFilmyQuery = "SELECT vf.id, vf.pouzivatel_id, f.id AS film_id, f.nazov, f.rok_vydania, " +
-            "f.dlzka_filmu, f.zaner_id, f.krajina_povodu_id, " +
+    private final String selectFilmyQuery = "SELECT vf.id, vf.pouzivatel_id, f.id AS f_id, f.nazov f_nazov, f.rok_vydania f_rok_vydania, " +
+            "f.dlzka_filmu f_dlzka_filmu, z.id z_id, z.nazov z_nazov, k.id k_id, k.krajina k_krajina, " +
             "vf.cas_pozretia, vf.hodnotenie, vf.poznamky " +
-            "FROM film f ";
+            "FROM videny_film vf "+
+            "JOIN film f ON vf.film_id = f.id "
+            + "JOIN zaner z ON z.id = f.zaner_id " +
+            "JOIN krajina_povodu k ON k.id = f.krajina_povodu_id ";;
 
     private final ResultSetExtractor<List<VidenyFilm>> resultSetExtractor = rs -> {
         var videneFilmy = new ArrayList<VidenyFilm>();
@@ -27,16 +28,7 @@ public class MySqlVidenyFilm implements VidenyFilmDao{
             var vFilm = new VidenyFilm();
             vFilm.setId(rs.getLong("id"));
             vFilm.setPouzivatelId(rs.getLong("pouzivatel_id"));
-
-            var film = new Film();
-            film.setId(rs.getLong("film_id"));
-            film.setNazov(rs.getString("nazov"));
-            film.setRokVydania(rs.getInt("rok_vydania"));
-            film.setDlzkaFilmu(rs.getTime( "dlzka_filmu").toLocalTime());
-            film.setZanerId(rs.getLong("zaner_id"));
-            film.setKrajinaPovoduId(rs.getLong("krajina_povodu_id"));
-
-            vFilm.setFilm(film);
+            vFilm.setFilm(Film.fromResultSet(rs,"f_"));
             vFilm.setCasPozretia(rs.getTimestamp("cas_pozretia").toLocalDateTime());
             vFilm.setHodnotenie(rs.getInt("hodnotenie"));
             vFilm.setPoznamky(rs.getString("poznamky"));
@@ -49,8 +41,13 @@ public class MySqlVidenyFilm implements VidenyFilmDao{
     @Override
     public List<VidenyFilm> findVideneFilmyPouzivatela(long id) {
         return jdbcOperations.query(selectFilmyQuery +
-                "JOIN videny_film vf ON vf.film_id = f.id " +
                 "WHERE vf.pouzivatel_id = ?" , resultSetExtractor,id);
+    }
+
+    @Override
+    public Long vyberNajvacsieId() {
+        return jdbcOperations.queryForObject("SELECT MAX(id) FROM videny_film WHERE id > 0", Long.class);
+
     }
 
     @Override
@@ -66,10 +63,6 @@ public class MySqlVidenyFilm implements VidenyFilmDao{
         );
     }
 
-    @Override
-    public Long vyberNajvacsieId() {
-        return jdbcOperations.queryForObject("SELECT MAX(id) FROM videny_film", Long.class);
-    }
-
+    //update
 
 }

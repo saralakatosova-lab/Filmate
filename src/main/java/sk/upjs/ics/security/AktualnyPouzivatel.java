@@ -9,4 +9,6 @@ import java.util.List;
 public class AktualnyPouzivatel {
     private Long id;
     private String username;
+    private int tema;
+    private int jazyk;
 }
