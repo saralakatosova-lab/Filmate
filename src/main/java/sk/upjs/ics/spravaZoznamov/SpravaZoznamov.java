@@ -1,8 +1,6 @@
 package sk.upjs.ics.spravaZoznamov;
 
 import lombok.Data;
-import sk.upjs.ics.film.Film;
-import sk.upjs.ics.videnyFilm.VidenyFilm;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -29,7 +27,7 @@ public class SpravaZoznamov {
         var spravaZoznamov = new SpravaZoznamov();
         spravaZoznamov.setId(id);
         spravaZoznamov.setPouzivatelId(rs.getLong(aliasPrefix+"pouzivatel_id"));
-        spravaZoznamov.setZoznamId(rs.getLong(aliasPrefix+"zoznam_id"));
+        spravaZoznamov.setZoznamId(rs.getLong(aliasPrefix+"zoznam_filmov_id"));
         spravaZoznamov.setVlastnik(rs.getBoolean(aliasPrefix+"vlastnik"));
         spravaZoznamov.setZobrazene(rs.getBoolean(aliasPrefix+"zobrazene"));
         spravaZoznamov.setZdielane(rs.getBoolean(aliasPrefix+"zdielane"));

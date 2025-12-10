@@ -2,7 +2,7 @@ package sk.upjs.ics.pouzivatel;
 
 import org.springframework.jdbc.core.JdbcOperations;
 import org.springframework.jdbc.core.ResultSetExtractor;
-import sk.upjs.ics.exceptions.NotFoundException;
+import sk.upjs.ics.security.Auth;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,12 +41,12 @@ public class MySqlPouzivatelDao implements PouzivatelDao {
 
     @Override
     public int ziskajTemuPouzivatela(Long id) {
-        return jdbcOperations.queryForObject("SELECT motiv FROM pouzivatel"+"")
+        return jdbcOperations.queryForObject("SELECT motiv FROM pouzivatel" + " WHERE id = ?", Integer.class, id);
     }
 
     @Override
     public int ziskajJazykPouzivatela(Long id) {
-        return 0;
+        return jdbcOperations.queryForObject("SELECT jazyk FROM pouzivatel" + " WHERE id = ?", Integer.class, id);
     }
 
 //    @Override
@@ -60,6 +60,6 @@ public class MySqlPouzivatelDao implements PouzivatelDao {
 
     @Override
     public List<Pouzivatel> findAll() {
-        return jdbcOperations.query(selectPouzivatelQuery, resultSetExtractor);
+        return jdbcOperations.query(selectPouzivatelQuery + " WHERE id != ?", resultSetExtractor, Auth.INSTANCE.getAktualnyPouzivatel().getId());
     }
 }

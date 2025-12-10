@@ -15,7 +15,7 @@
       <ToolBar nodeOrientation="RIGHT_TO_LEFT" prefHeight="0.0" prefWidth="480.0">
         <items>
             <Button fx:id="vytvoritZoznamButton" mnemonicParsing="false" onAction="#vytvoritZoznamActionButton" text="Vytvoriť zoznam" />
-          <Button fx:id="pridatZoznamButton" alignment="CENTER" contentDisplay="CENTER" lineSpacing="10.0" mnemonicParsing="false" onAction="#pridatZoznamActionButton" text="Pridať zoznam" textAlignment="CENTER">
+          <Button fx:id="pridatZoznamButton" alignment="CENTER" contentDisplay="CENTER" lineSpacing="10.0" mnemonicParsing="false" onAction="#pridatZoznamActionButton" text="Spravovať zoznamy" textAlignment="CENTER">
                <effect>
                   <Blend />
                </effect></Button>

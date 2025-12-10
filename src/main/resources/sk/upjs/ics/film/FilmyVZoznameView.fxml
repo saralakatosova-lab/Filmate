@@ -54,6 +54,7 @@
          <items>
             <Button fx:id="pridatNovyFilmButton" alignment="TOP_LEFT" mnemonicParsing="false" onAction="#PridatNovyFilmActionButton" text="Pridať nový" />
             <ComboBox fx:id="filmComboBox" onAction="#onFilmComboBox" prefWidth="150.0"  />
+            <Button fx:id="potvrdeniePridaniaFilmuButton" mnemonicParsing="false" onAction="#PotvrditPridanieActionButton"  />
             <Label text="Pridať film do zoznamu" />
          </items>
       </ToolBar>

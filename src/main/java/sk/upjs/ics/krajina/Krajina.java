@@ -22,7 +22,7 @@ public class Krajina {
 
         var krajina = new Krajina();
         krajina.setId(id);
-        krajina.setKrajina(aliasPrefix+"krajina");
+        krajina.setKrajina(rs.getString(aliasPrefix+"krajina"));
 
         return krajina;
     }

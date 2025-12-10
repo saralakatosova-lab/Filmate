@@ -15,16 +15,21 @@ import javafx.stage.Stage;
 import sk.upjs.ics.film.FilmDao;
 import sk.upjs.ics.film.FilmyVZoznameViewController;
 import sk.upjs.ics.security.Auth;
+import sk.upjs.ics.spravaZoznamov.SpravaZoznamovDao;
 import sk.upjs.ics.videnyFilm.VidenyFilmDao;
 import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
 import sk.upjs.ics.zoznamFilmov.ZoznamFilmovDao;
 import sk.upjs.ics.zoznamFilmov.ZoznamyModel;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Controller {
 
     private final ZoznamFilmovDao zoznamFilmovDao = Factory.INSTANCE.getZoznamFilmovDao();
+    private final SpravaZoznamovDao spravaZoznamovDao = Factory.INSTANCE.getSpravaZoznamovDao();
+
     private final FilmDao filmDao = Factory.INSTANCE.getFilmDao();
 
 
@@ -208,8 +213,12 @@ public class Controller {
     }
 
     private void nacitajZoznamy() {
-        var zoznamFilmovPage = zoznamFilmovDao.findAllZobrazenePouzivatelom(Auth.INSTANCE.getAktualnyPouzivatel().getId());
-        zoznamyModel.setPage(zoznamFilmovPage);
+        var spravaZoznamu = spravaZoznamovDao.findAllZobrazenePouzivatelom(Auth.INSTANCE.getAktualnyPouzivatel().getId());
+        List<ZoznamFilmov> zoznamy = new ArrayList<>();
+        for (var sz: spravaZoznamu){
+            zoznamy.add(zoznamFilmovDao.najdiPodlaId(sz.getZoznamId()));
+        }
+        zoznamyModel.setPage(zoznamy);
     }
 
     private void openLoginDialog() {
@@ -224,7 +233,7 @@ public class Controller {
 
         var scene = new Scene(pane);
         var stage = new Stage();
-        nacitajTemu(scene);
+        //nacitajTemu(scene);
 
         // this will disable the main window while the "Log in" window is open
         stage.initModality(Modality.APPLICATION_MODAL);
@@ -263,23 +272,23 @@ public class Controller {
         mojeZoznamyButton.setDisable(true);
     }
 
-    private void nacitajTemu(Scene scena){
-        scena.getStylesheets().clear();
-        if (Auth.INSTANCE.getAktualnyPouzivatel().getTema() == 0){
-            scena.getStylesheets().add("css");
-        }else{
-            scena.getStylesheets().add("css");
-        }
-    }
-
-    private void nacitajJazyk(Scene scena){
-        scena.getStylesheets().clear();
-        if (Auth.INSTANCE.getAktualnyPouzivatel().getJazyk() == 0){
-            scena.getStylesheets().add(".css");
-        }else{
-            scena.getStylesheets().add(".css");
-        }
-    }
+//    private void nacitajTemu(Scene scena){
+//        scena.getStylesheets().clear();
+//        if (Auth.INSTANCE.getAktualnyPouzivatel().getTema() == 0){
+//            scena.getStylesheets().add("css");
+//        }else{
+//            scena.getStylesheets().add("css");
+//        }
+//    }
+//
+//    private void nacitajJazyk(Scene scena){
+//        scena.getStylesheets().clear();
+//        if (Auth.INSTANCE.getAktualnyPouzivatel().getJazyk() == 0){
+//            scena.getStylesheets().add(".css");
+//        }else{
+//            scena.getStylesheets().add(".css");
+//        }
+//    }
 
 
 }

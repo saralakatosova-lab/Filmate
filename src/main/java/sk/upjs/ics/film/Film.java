@@ -4,7 +4,6 @@ import lombok.Data;
 import sk.upjs.ics.interpretVoFilme.InterpretVoFilme;
 import sk.upjs.ics.krajina.Krajina;
 import sk.upjs.ics.zaner.Zaner;
-import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

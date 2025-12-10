@@ -1,28 +1,25 @@
-package sk.upjs.ics.zoznamFilmov;
+package sk.upjs.ics.spravaZoznamov;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
 import org.kordamp.ikonli.bootstrapicons.BootstrapIcons;
 import org.kordamp.ikonli.javafx.FontIcon;
 import sk.upjs.ics.Factory;
-import sk.upjs.ics.film.NovyFilmViewController;
 import sk.upjs.ics.security.Auth;
+import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
+import sk.upjs.ics.zoznamFilmov.ZoznamFilmovDao;
 
-import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class VyberZoznamuViewController {
 
     private final ZoznamFilmovDao zoznamFilmovDao = Factory.INSTANCE.getZoznamFilmovDao();
+    private final SpravaZoznamovDao spravaZoznamovDao = Factory.INSTANCE.getSpravaZoznamovDao();
 
     @FXML
     private Button spatButton;
@@ -37,14 +34,14 @@ public class VyberZoznamuViewController {
 
     private final VyberZoznamuViewModel model = new VyberZoznamuViewModel();
 
-    private void vymazanieZoznamu(Long idZoznamu){
-        zoznamFilmovDao.vymazZoznam(idZoznamu);
-    }
-
     @FXML
     void initialize(){
         this.model.nacitaj();
-        List<ZoznamFilmov> zoznamy = zoznamFilmovDao.findAllByPouzivatelId(Auth.INSTANCE.getAktualnyPouzivatel().getId());
+        List<SpravaZoznamov> spravaZoznamov = spravaZoznamovDao.findAllByPouzivatelId(Auth.INSTANCE.getAktualnyPouzivatel().getId());
+        List<ZoznamFilmov> zoznamy = new ArrayList<>();
+        for(var sz : spravaZoznamov){
+            zoznamy.add(zoznamFilmovDao.najdiPodlaId(sz.getZoznamId()));
+        }
 
         if(zoznamy.isEmpty()){
             var label = new Label("Pouzivatel zatial nema ziadne zoznamy na zobrazenie");
@@ -60,11 +57,11 @@ public class VyberZoznamuViewController {
                 checkBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
                     if (newVal && !oldVal) {
                         property.set(true);
-                        zoznamFilmovDao.zobrazenieZoznamu(1,zoznam.getId());
+                        spravaZoznamovDao.zobrazenieZoznamu(1,zoznam.getId());
                     }
                     if (!newVal && oldVal){
                         property.set(false);
-                        zoznamFilmovDao.zobrazenieZoznamu(0,zoznam.getId());
+                        spravaZoznamovDao.zobrazenieZoznamu(0,zoznam.getId());
                     }
                 });
 
@@ -77,7 +74,20 @@ public class VyberZoznamuViewController {
                     Optional<ButtonType> result = alert.showAndWait();
 
                     if (result.isPresent() && result.get() == ButtonType.OK) {
-                        vymazanieZoznamu(zoznam.getId());
+                        SpravaZoznamov sz = spravaZoznamovDao.najdiZoznamNaSpravu(zoznam.getId(), Auth.INSTANCE.getAktualnyPouzivatel().getId());
+                        if(sz.isVlastnik()){
+                            Alert alert1 = new Alert(Alert.AlertType.CONFIRMATION);
+                            alert1.setTitle("Vymazanie");
+                            alert1.setHeaderText("Vymazat vsetkym?");
+                            Optional<ButtonType> result1 = alert1.showAndWait();
+                            if (result1.isPresent() && result1.get() == ButtonType.OK) {
+                                spravaZoznamovDao.vymazZoznamVsetkymPouzivatelom(zoznam.getId());
+                            }else{
+                                spravaZoznamovDao.vymazZoznamPouzivatelovi(sz.getId());
+                            }
+                        }else{
+                            spravaZoznamovDao.vymazZoznamPouzivatelovi(sz.getId());
+                        }
                         zoznamVBox.getChildren().remove(riadok);
                     }});
 

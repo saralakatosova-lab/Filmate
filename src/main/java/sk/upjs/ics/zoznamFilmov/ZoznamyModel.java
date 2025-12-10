@@ -9,8 +9,6 @@ import sk.upjs.ics.Factory;
 import java.util.List;
 
 public class ZoznamyModel {
-    private final ZoznamFilmovDao zoznamFilmovDao = Factory.INSTANCE.getZoznamFilmovDao();
-
 
     private final Property<ObservableList<ZoznamFilmov>> zoznamy = new SimpleListProperty<>();
 

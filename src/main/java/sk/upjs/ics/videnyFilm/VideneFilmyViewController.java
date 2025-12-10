@@ -8,11 +8,9 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.security.Auth;
-import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
 
 import java.io.IOException;
 
@@ -119,7 +117,7 @@ public class VideneFilmyViewController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getFilm().getNazov() + " čas pozretia: " + item.getCasPozretia() +
+                    setText(item.getFilm().getNazov() + " dátum pozretia: " + item.getDatumPozretia() +
                             " hodnotenie: " + item.getHodnotenie());
                 }
             }

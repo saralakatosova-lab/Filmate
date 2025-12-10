@@ -9,6 +9,11 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import sk.upjs.ics.Factory;
+import sk.upjs.ics.pouzivatel.ZdielanieViewController;
+import sk.upjs.ics.security.Auth;
+import sk.upjs.ics.spravaZoznamov.SpravaZoznamov;
+import sk.upjs.ics.spravaZoznamov.SpravaZoznamovDao;
 import sk.upjs.ics.videnyFilm.PridanieVidenehoFilmuViewController;
 import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
 
@@ -17,6 +22,7 @@ import java.io.IOException;
 public class FilmyVZoznameViewController {
 
     private final FilmyVZoznameModel model = new FilmyVZoznameModel();
+    private final SpravaZoznamovDao spravaZoznamovDao = Factory.INSTANCE.getSpravaZoznamovDao();
 
     @FXML
     private VBox filmyVBox;
@@ -38,6 +44,10 @@ public class FilmyVZoznameViewController {
 
     @FXML
     private Button pridatNovyFilmButton;
+
+    @FXML
+    private Button potvrdeniePridaniaFilmuButton;
+
 
     @FXML
     void PridatNovyFilmActionButton(ActionEvent event) {
@@ -65,9 +75,11 @@ public class FilmyVZoznameViewController {
         }
 
     }
-
+    @FXML
+    void PotvrditPridanieActionButton(ActionEvent event) {}
     @FXML
     void onFilmComboBox(ActionEvent event){
+
 //        var film = filmComboBox.getValue();
 //        model.getZf().getZoznamFilmov().add(film);
 //        nacitaj(model.getZf());
@@ -89,6 +101,10 @@ public class FilmyVZoznameViewController {
         } catch (IOException e) {
             throw new RuntimeException("Nepodarilo sa nacitat ZdielanieView.fxml", e);
         }
+
+
+        var controller = (ZdielanieViewController) loader.getController();
+        controller.setZoznam(model.getZf());
 
         var scene = new Scene(pane);
         var stage = new Stage();
@@ -128,6 +144,14 @@ public class FilmyVZoznameViewController {
             });
 
             filmyVBox.getChildren().add(checkBox);
+
+            SpravaZoznamov spravaZoznamu = spravaZoznamovDao.najdiZoznamNaSpravu(aktualnyZoznamFilmov.getId(), Auth.INSTANCE.getAktualnyPouzivatel().getId());
+            if(!spravaZoznamu.isVlastnik()){
+                zdielatZoznamButton.setDisable(true);
+                pridatNovyFilmButton.setDisable(true);
+                potvrdeniePridaniaFilmuButton.setDisable(true);
+                filmComboBox.setDisable(true);
+            }
         }
     }
 

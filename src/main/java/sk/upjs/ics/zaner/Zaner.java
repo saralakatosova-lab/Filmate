@@ -23,7 +23,7 @@ public class Zaner {
 
         var zaner = new Zaner();
         zaner.setId(id);
-        zaner.setNazov(aliasPrefix+"nazov");
+        zaner.setNazov(rs.getString(aliasPrefix+"nazov"));
 
         return zaner;
     }

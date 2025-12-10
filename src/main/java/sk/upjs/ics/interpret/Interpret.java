@@ -23,8 +23,8 @@ public class Interpret {
 
         var interpret = new Interpret();
         interpret.setId(id);
-        interpret.setMeno(aliasPrefix+"meno");
-        interpret.setPriezvisko(aliasPrefix+"priezvisko");
+        interpret.setMeno(rs.getString(aliasPrefix+"meno"));
+        interpret.setPriezvisko(rs.getString(aliasPrefix+"priezvisko"));
 
         return interpret;
     }

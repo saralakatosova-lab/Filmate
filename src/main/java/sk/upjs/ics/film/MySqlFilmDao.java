@@ -2,7 +2,12 @@ package sk.upjs.ics.film;
 
 import org.springframework.jdbc.core.JdbcOperations;
 import org.springframework.jdbc.core.ResultSetExtractor;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 
+import java.sql.PreparedStatement;
+import java.sql.Statement;
+import java.sql.Time;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,8 +36,20 @@ public class MySqlFilmDao implements FilmDao{
 //        if(film.getId() != null){
 //            throw new IllegalArgumentException("Film id is already set.");
 //        }
-        Long id = jdbcOperations.queryForObject(query,Long.class, film.getNazov(), film.getRokVydania(),
-                film.getDlzkaFilmu(), film.getZaner().getId(), film.getKrajinaPovodu().getId());
+
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+        jdbcOperations.update(connection->{
+            PreparedStatement ps = connection.prepareStatement(
+                    query, Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, film.getNazov());
+            ps.setInt(2, film.getRokVydania());
+            ps.setTime(3, Time.valueOf(film.getDlzkaFilmu()));
+            ps.setLong(4, film.getZaner().getId());
+            ps.setLong(5,film.getKrajinaPovodu().getId());
+            return ps;}, keyHolder);
+
+        long id = keyHolder.getKey().longValue();
+
         film.setId(id);
     }
 
@@ -49,7 +66,7 @@ public class MySqlFilmDao implements FilmDao{
 
     @Override
     public Film najdiPodlaId(Long idFilmu) {
-        return (Film) jdbcOperations.query(selectFilmyQuery+" WHERE f.id = ?", resultSetExtractor, idFilmu);
+        return (jdbcOperations.query(selectFilmyQuery+" WHERE f.id = ?", resultSetExtractor, idFilmu)).getFirst();
     }
 
     //upravFilm

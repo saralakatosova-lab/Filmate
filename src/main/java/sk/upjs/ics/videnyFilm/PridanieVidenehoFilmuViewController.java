@@ -10,10 +10,7 @@ import lombok.Getter;
 import lombok.Setter;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.film.Film;
-import sk.upjs.ics.security.Auth;
 
-
-import java.time.LocalDateTime;
 
 public class PridanieVidenehoFilmuViewController {
 
@@ -53,18 +50,11 @@ public class PridanieVidenehoFilmuViewController {
     @FXML
     void ulozitActionButton(ActionEvent event) {
         VidenyFilm vf = new VidenyFilm();
-        var najvacsieId = videnyFilmDao.vyberNajvacsieId();
-        if(najvacsieId!=null){
-            vf.setId(najvacsieId+1);
-        } else{
-            vf.setId(1L);
-        }
 
         vf.setFilm(film);
         vf.setHodnotenie(ziskajHodnotenie());
         vf.setPoznamky(poznamkyTextArea.getText());
-        vf.setCasPozretia(LocalDateTime.now());
-
+        vf.setDatumPozretia(datumPozretiaDatePicker.getValue());
 
         //pridat do databazy
         videnyFilmDao.pridatNovyVidenyFilm(vf);
