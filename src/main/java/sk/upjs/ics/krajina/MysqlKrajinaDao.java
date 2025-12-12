@@ -20,6 +20,6 @@ public class MysqlKrajinaDao implements KrajinaDao{
 
     @Override
     public List<Krajina> findAll() {
-        return jdbcOperations.query("SELECT id, krajina FROM krajina_povodu", resultSetExtractor);
+        return jdbcOperations.query("SELECT id, krajina FROM krajina_povodu ORDER BY krajina", resultSetExtractor);
     }
 }

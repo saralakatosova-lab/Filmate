@@ -15,7 +15,6 @@ import javafx.util.StringConverter;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.film.Film;
 import sk.upjs.ics.film.FilmDao;
-import sk.upjs.ics.film.InterpretViewController;
 import sk.upjs.ics.film.NovyFilmViewController;
 import sk.upjs.ics.pouzivatel.Pouzivatel;
 import sk.upjs.ics.pouzivatel.PouzivatelDao;
@@ -23,7 +22,6 @@ import sk.upjs.ics.spravaZoznamov.SpravaZoznamovDao;
 
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
 
 public class NovyZoznamViewController {
     private final ZoznamFilmovDao zoznamFilmovDao = Factory.INSTANCE.getZoznamFilmovDao();
@@ -136,7 +134,6 @@ public class NovyZoznamViewController {
     @FXML
     void ulozitActionButton(ActionEvent event) {
         if (nazovTextField.getText() == null || nazovTextField.getText().isBlank()
-                || popisTextField.getText() == null || popisTextField.getText().isBlank()
                 || filmy.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Chyba");

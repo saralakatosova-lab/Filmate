@@ -73,4 +73,10 @@ public class MySqlZoznamFilmovDao implements ZoznamFilmovDao {
         List<ZoznamFilmov> zoznam = jdbcOperations.query(selectZoznamyQuery + "WHERE id = ?", resultSetExtractor, idZoznamu);
         return zoznam.getFirst();
     }
+
+    @Override
+    public void odstranFilmZoZoznamu(ZoznamFilmov zoznam, Film film) {
+        jdbcOperations.update("DELETE FROM filmy_v_zozname" + " WHERE zoznam_filmov_id = ? and film_id = ? ", zoznam.getId(), film.getId());
+        zoznam.getZoznamFilmov().remove(film);
+    }
 }

@@ -8,8 +8,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import sk.upjs.ics.Factory;
+import javafx.scene.input.MouseEvent;
 
 import java.io.IOException;
 
@@ -33,6 +35,35 @@ public class FilmViewController {
 
     @FXML
     private Button videneFilmyButton;
+
+    @FXML
+    private Button novyFilmButton;
+
+    @FXML
+    void novyFilmButtonAction(ActionEvent event){
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/NovyFilmView.fxml"));
+
+        Parent pane;
+        try {
+            pane = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException("Nepodarilo sa nacitat NovyFilmView.fxml", e);
+        }
+        var controller = (NovyFilmViewController) loader.getController();
+
+        var scene = new Scene(pane);
+        var stage = new Stage();
+        stage.initModality(Modality.APPLICATION_MODAL);
+        stage.setTitle("Pridanie noveho filmu");
+
+        stage.setScene(scene);
+
+        stage.showAndWait();
+
+        if(controller.getFilm()!=null){
+            nacitajFilmy();
+        }
+    }
 
     @FXML
     void mojeZoznamyActionButton(ActionEvent event) {
@@ -104,6 +135,40 @@ public class FilmViewController {
     private void nacitajFilmy() {
         var zoznamFilmovPage = filmDao.findAll();
         filmModel.setPage(zoznamFilmovPage);
+    }
+
+    @FXML
+    private void onFilmClicked(MouseEvent event){
+        if (event.getClickCount() == 2) {
+            var film = databazaFilmovListView.getSelectionModel().getSelectedItem();
+            nacitajFilm(film);
+        }
+    }
+
+    private void nacitajFilm(Film film){
+        // nacita okno filmyVZoznameView
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/infoOFilmeView.fxml"));
+
+        Parent pane;
+        try {
+            pane = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException("Nepodarilo sa nacitat infoOFilmeView.fxml", e);
+        }
+
+        var controller = (InfoOFilmeController) loader.getController();
+
+        controller.nacitaj(film);
+
+        var scene = new Scene(pane);
+        var stage = new Stage();
+        stage.initModality(Modality.APPLICATION_MODAL);
+
+        stage.setTitle("Info o filme");
+
+        stage.setScene(scene);
+
+        stage.showAndWait();
     }
 
     @FXML

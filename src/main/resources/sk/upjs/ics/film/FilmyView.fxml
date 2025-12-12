@@ -35,12 +35,13 @@
         </HBox>
     </bottom>
     <center>
-        <ListView fx:id="databazaFilmovListView" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+        <ListView fx:id="databazaFilmovListView" onMouseClicked="#onFilmClicked" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
     </center>
     <top>
-        <HBox alignment="CENTER" prefHeight="40.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+        <HBox alignment="CENTER" spacing="20" prefHeight="40.0" prefWidth="600.0" BorderPane.alignment="CENTER">
             <children>
                 <Label text="Databáza filmov" />
+                <Button text="Nový film" fx:id="novyFilmButton" onAction="#novyFilmButtonAction" textAlignment="CENTER" HBox.hgrow="ALWAYS" />
             </children>
         </HBox>
     </top>

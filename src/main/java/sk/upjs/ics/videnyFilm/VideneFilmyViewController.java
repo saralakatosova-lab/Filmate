@@ -6,10 +6,14 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
+import javafx.scene.input.MouseEvent;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.film.FilmyVZoznameViewController;
 import sk.upjs.ics.security.Auth;
 
 import java.io.IOException;
@@ -19,6 +23,9 @@ public class VideneFilmyViewController {
     private final VidenyFilmDao videnyFilmDao = Factory.INSTANCE.getVidenyFilmDao();
 
     private final PozreteFilmyModel pozreteFilmyModel = new PozreteFilmyModel();
+
+    @FXML
+    private Label hlaskaLabel;
 
     @FXML
     private Button databazaFilmovButton;
@@ -100,9 +107,50 @@ public class VideneFilmyViewController {
         stage.show();
     }
 
+    @FXML
+    void onVideneFilmyClicked(MouseEvent event){
+        if (event.getClickCount() == 2) {
+            var videnyFilm = pozreteFilmyListView.getSelectionModel().getSelectedItem();
+            nacitajVidenyFilm(videnyFilm);
+        }
+    }
+
+    private void nacitajVidenyFilm(VidenyFilm videnyFilm){
+        // nacita okno filmyVZoznameView
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/infoOVidenomFilmeView.fxml"));
+
+        Parent pane;
+        try {
+            pane = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException("Nepodarilo sa nacitat infoOVidenomFilmeView.fxml", e);
+        }
+
+        var controller = (InfoOVidenomFilmeController) loader.getController();
+
+        controller.nacitaj(videnyFilm);
+
+        var scene = new Scene(pane);
+        var stage = new Stage();
+        stage.initModality(Modality.APPLICATION_MODAL);
+
+        stage.setTitle("Videny film");
+
+        stage.setScene(scene);
+
+        stage.showAndWait();
+    }
+
     private void nacitajFilmy() {
         var zoznamFilmovPage = videnyFilmDao.findVideneFilmyPouzivatela(Auth.INSTANCE.getAktualnyPouzivatel().getId());
-        pozreteFilmyModel.setPage(zoznamFilmovPage);
+        if (zoznamFilmovPage == null || zoznamFilmovPage.isEmpty()){
+            hlaskaLabel.setVisible(true);
+            pozreteFilmyListView.setVisible(false);
+        }else{
+            hlaskaLabel.setVisible(false);
+            pozreteFilmyListView.setVisible(true);
+            pozreteFilmyModel.setPage(zoznamFilmovPage);
+        }
     }
 
     @FXML
@@ -117,9 +165,9 @@ public class VideneFilmyViewController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getFilm().getNazov() + "   (" + item.getDatumPozretia().getDayOfMonth() + ". " +
+                    setText(item.getFilm().getNazov() + "   (" + item.getFilm().getRokVydania() + ")   |   " + item.getDatumPozretia().getDayOfMonth() + ". " +
                             item.getDatumPozretia().getMonthValue() + ". " + item.getDatumPozretia().getYear() +
-                            ")   hodnotenie: " + item.getHodnotenie());
+                            "   |   hodnotenie: " + item.getHodnotenie());
                 }
             }
         });
@@ -127,5 +175,4 @@ public class VideneFilmyViewController {
         pozreteFilmyListView.itemsProperty().bindBidirectional(pozreteFilmyModel.zoznamyProperty());
         nacitajFilmy();
     }
-
 }

@@ -22,6 +22,6 @@ public class MysqlZanerDao implements ZanerDao{
 
     @Override
     public List<Zaner> findAll() {
-        return jdbcOperations.query("SELECT id, nazov FROM zaner", resultSetExtractor);
+        return jdbcOperations.query("SELECT id, nazov FROM zaner ORDER BY nazov", resultSetExtractor);
     }
 }

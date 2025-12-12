@@ -55,13 +55,13 @@ public class MySqlFilmDao implements FilmDao{
 
     @Override
     public List<Film> findAll() {
-        return jdbcOperations.query(selectFilmyQuery,resultSetExtractor);
+        return jdbcOperations.query(selectFilmyQuery + "ORDER BY f.nazov, f.rok_vydania",resultSetExtractor);
     }
 
     @Override
     public List<Film> najdiVsetkyZoZoznamu(Long zoznamId) {
         return jdbcOperations.query(selectFilmyQuery+ "join filmy_v_zozname fz on fz.film_id = f.id" +
-                " where fz.zoznam_filmov_id = ?", resultSetExtractor, zoznamId);
+                " where fz.zoznam_filmov_id = ?" + " ORDER BY f.nazov, f.rok_vydania", resultSetExtractor, zoznamId);
     }
 
     @Override

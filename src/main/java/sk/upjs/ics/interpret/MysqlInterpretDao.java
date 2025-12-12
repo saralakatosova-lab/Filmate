@@ -44,7 +44,7 @@ public class MysqlInterpretDao implements InterpretDao{
 
     @Override
     public List<Interpret> findAll() {
-        return jdbcOperations.query(queryInterpret ,resultSetExtractor);
+        return jdbcOperations.query(queryInterpret + " ORDER BY priezvisko, meno",resultSetExtractor);
     }
 
     @Override

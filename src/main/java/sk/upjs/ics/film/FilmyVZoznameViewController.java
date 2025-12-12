@@ -7,6 +7,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -23,6 +24,7 @@ import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
 import sk.upjs.ics.zoznamFilmov.ZoznamFilmovDao;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class FilmyVZoznameViewController {
 
@@ -85,6 +87,8 @@ public class FilmyVZoznameViewController {
     @FXML
     void PotvrditPridanieActionButton(ActionEvent event) {
         zoznamFilmovDao.pridajFilmDoZoznamu(model.getZf(), model.getPridanyFilm());
+        model.setPridanyFilm(null);
+        filmComboBox.getSelectionModel().clearSelection();
         nacitaj(model.getZf());
     }
 
@@ -129,32 +133,53 @@ public class FilmyVZoznameViewController {
         nazovZoznamuLabel.setText(aktualnyZoznamFilmov.getNazov());
         popisLabel.setText(aktualnyZoznamFilmov.getPopis());
         filmyVBox.getChildren().clear();
-        for (var film : aktualnyZoznamFilmov.getZoznamFilmov()) {
-            var checkBox = new CheckBox(film.getNazov() + " (" + film.getRokVydania() +  ") ");
-            var property = model.videnyFilm(film);
-            checkBox.selectedProperty().bindBidirectional(property);
-            if(property.get()){
-                checkBox.setDisable(true);
-            }
+        if(aktualnyZoznamFilmov.getZoznamFilmov() == null || aktualnyZoznamFilmov.getZoznamFilmov().isEmpty()){
+            var label = new Label(" V zozname nie su ulozene ziadne filmy.");
+            filmyVBox.getChildren().add(label);
+        } else {
+            for (var film : aktualnyZoznamFilmov.getZoznamFilmov()) {
+                var hbox = new HBox(20);
 
-            checkBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
-                if (newVal && !oldVal) {
-                    boolean ulozene = pridajFilmAkoVideny(film);
-
-                    if (ulozene) {
-                        property.set(true);
-                        checkBox.setDisable(true);
-                    } else {
-                        property.set(false);
-                    }
+                var checkBox = new CheckBox(film.getNazov() + " (" + film.getRokVydania() + ") ");
+                var property = model.videnyFilm(film);
+                checkBox.selectedProperty().bindBidirectional(property);
+                if (property.get()) {
+                    checkBox.setDisable(true);
                 }
-            });
 
-            filmyVBox.getChildren().add(checkBox);
+                checkBox.selectedProperty().addListener((obs, oldVal, newVal) -> {
+                    if (newVal && !oldVal) {
+                        boolean ulozene = pridajFilmAkoVideny(film);
+                        if (ulozene) {
+                            property.set(true);
+                            checkBox.setDisable(true);
+                        } else {
+                            property.set(false);
+                        }
+                    }
+                });
 
-            SpravaZoznamov spravaZoznamu = spravaZoznamovDao.najdiZoznamNaSpravu(aktualnyZoznamFilmov.getId(), Auth.INSTANCE.getAktualnyPouzivatel().getId());
-            if(!spravaZoznamu.isVlastnik()){
-                zdielatZoznamButton.setDisable(true);
+                var vymaz = new Button();
+                vymaz.setGraphic(FontIcon.of(BootstrapIcons.TRASH));
+                vymaz.setOnAction(event -> {Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                    alert.setTitle("Vymazanie");
+                    alert.setHeaderText("Naozaj chcete vymazať?");
+
+                    Optional<ButtonType> result = alert.showAndWait();
+
+                    if (result.isPresent() && result.get() == ButtonType.OK) {
+                        zoznamFilmovDao.odstranFilmZoZoznamu(aktualnyZoznamFilmov, film);
+                        filmyVBox.getChildren().remove(hbox);
+                    }
+                });
+
+                hbox.getChildren().addAll(checkBox, vymaz);
+                filmyVBox.getChildren().add(hbox);
+
+                SpravaZoznamov spravaZoznamu = spravaZoznamovDao.najdiZoznamNaSpravu(aktualnyZoznamFilmov.getId(), Auth.INSTANCE.getAktualnyPouzivatel().getId());
+                if (!spravaZoznamu.isVlastnik()) {
+                    zdielatZoznamButton.setDisable(true);
+                }
             }
         }
     }

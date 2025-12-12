@@ -1,4 +1,4 @@
-package sk.upjs.ics.film;
+package sk.upjs.ics.interpret;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -6,15 +6,14 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import lombok.Getter;
+import lombok.Setter;
 import sk.upjs.ics.Factory;
-import sk.upjs.ics.interpret.Interpret;
-import sk.upjs.ics.interpret.InterpretDao;
 
 public class InterpretViewController {
 
     private final InterpretDao interpretDao = Factory.INSTANCE.getInterpretDao();
-    @Getter
-    private Interpret interpret;
+    @Getter @Setter
+    private Interpret interpret = null;
     @FXML
     private TextField menoTextField;
 
@@ -42,5 +41,4 @@ public class InterpretViewController {
         this.interpret = interpret;
         ulozitButton.getScene().getWindow().hide();
     }
-
 }

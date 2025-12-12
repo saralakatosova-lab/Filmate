@@ -16,6 +16,7 @@ import lombok.Getter;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.interpret.Interpret;
 import sk.upjs.ics.interpret.InterpretDao;
+import sk.upjs.ics.interpret.InterpretViewController;
 import sk.upjs.ics.interpretVoFilme.InterpretVoFilmeDao;
 import sk.upjs.ics.interpretVoFilme.Rola;
 import sk.upjs.ics.krajina.Krajina;
@@ -25,8 +26,6 @@ import sk.upjs.ics.zaner.ZanerDao;
 
 import java.io.IOException;
 import java.time.LocalTime;
-import java.util.ArrayList;
-import java.util.List;
 
 public class NovyFilmViewController {
 
@@ -41,7 +40,7 @@ public class NovyFilmViewController {
     private final ObservableList<Interpret> herci = FXCollections.observableArrayList();
 
     @Getter
-    private Film film;
+    private Film film = null;
 
     @FXML
     private ListView<Interpret> reziserListView;
@@ -169,6 +168,9 @@ public class NovyFilmViewController {
     @FXML
     void herciComboBoxAction(ActionEvent event) {
         var vyber = herciComboBox.getValue();
+        if (vyber == null) {
+            return;
+        }
         if (herci.contains(vyber)) {
             alertOkno();
             return;
@@ -186,6 +188,9 @@ public class NovyFilmViewController {
     @FXML
     void hudbaComboBoxAction(ActionEvent event) {
         var vyber = hudbaComboBox.getValue();
+        if (vyber == null) {
+            return;
+        }
         if (hudba.contains(vyber)) {
             alertOkno();
             return;
@@ -203,6 +208,9 @@ public class NovyFilmViewController {
     @FXML
     void reziserComboBoxAction(ActionEvent event) {
         var vyber = reziserComboBox.getValue();
+        if (vyber == null) {
+            return;
+        }
         if (reziseri.contains(vyber)) {
             alertOkno();
             return;
@@ -225,13 +233,13 @@ public class NovyFilmViewController {
                 if (interpret == null) {
                     return "";
                 }
-                return interpret.getMeno() + " " + interpret.getPriezvisko();
+                return interpret.getPriezvisko() + " " + interpret.getMeno();
             }
 
             @Override
             public Interpret fromString(String s) {
                 for (Interpret ivf : herciComboBox.getItems()) {
-                    if ((ivf.getMeno() + " " + ivf.getPriezvisko()).equals(s)) {
+                    if ((ivf.getPriezvisko() + " " + ivf.getMeno()).equals(s)) {
                         return ivf;
                     }
                 }
@@ -246,13 +254,13 @@ public class NovyFilmViewController {
                     return "";
                 }
 
-                return interpret.getMeno() + " " + interpret.getPriezvisko();
+                return interpret.getPriezvisko() + " " + interpret.getMeno();
             }
 
             @Override
             public Interpret fromString(String s) {
                 for (Interpret ivf : hudbaComboBox.getItems()) {
-                    if ((ivf.getMeno() + " " + ivf.getPriezvisko()).equals(s)) {
+                    if ((ivf.getPriezvisko() + " " + ivf.getMeno()).equals(s)) {
                         return ivf;
                     }
                 }
@@ -267,13 +275,13 @@ public class NovyFilmViewController {
                     return "";
                 }
 
-                return interpret.getMeno() + " " + interpret.getPriezvisko();
+                return interpret.getPriezvisko() + " " + interpret.getMeno();
             }
 
             @Override
             public Interpret fromString(String s) {
                 for (Interpret ivf : reziserComboBox.getItems()) {
-                    if ((ivf.getMeno() + " " + ivf.getPriezvisko()).equals(s)) {
+                    if ((ivf.getPriezvisko() + " " + ivf.getMeno()).equals(s)) {
                         return ivf;
                     }
                 }

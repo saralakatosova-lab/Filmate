@@ -57,7 +57,7 @@ public class MySqlVidenyFilm implements VidenyFilmDao{
     @Override
     public List<VidenyFilm> findVideneFilmyPouzivatela(long id) {
         return jdbcOperations.query(selectFilmyQuery +
-                "WHERE vf.pouzivatel_id = ?" , resultSetExtractor,id);
+                "WHERE vf.pouzivatel_id = ?" + " ORDER BY f_nazov, f_rok_vydania, vf.hodnotenie", resultSetExtractor,id);
     }
 
     @Override

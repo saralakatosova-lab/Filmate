@@ -15,5 +15,7 @@ public interface ZoznamFilmovDao {
     ZoznamFilmov najdiPodlaId(Long idZoznamu);
     //delete
 
+    void odstranFilmZoZoznamu(ZoznamFilmov zoznam, Film film);
+
 }
 

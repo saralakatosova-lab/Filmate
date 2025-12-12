@@ -62,6 +62,6 @@ public class MySqlPouzivatelDao implements PouzivatelDao {
 
     @Override
     public List<Pouzivatel> findAll() {
-        return jdbcOperations.query(selectPouzivatelQuery + " WHERE id != ?", resultSetExtractor, Auth.INSTANCE.getAktualnyPouzivatel().getId());
+        return jdbcOperations.query(selectPouzivatelQuery + " WHERE id != ?" + " ORDER BY username", resultSetExtractor, Auth.INSTANCE.getAktualnyPouzivatel().getId());
     }
 }

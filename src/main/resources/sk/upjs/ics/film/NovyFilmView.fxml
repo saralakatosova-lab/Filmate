@@ -48,7 +48,7 @@
             <Button fx:id="pridatReziseraButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#pridatReziseraActionButton" prefWidth="30.0" text="+" />
          </children>
       </HBox>
-      <ListView fx:id="reziserListView" minHeight="-Infinity" onMouseClicked="#onReziserClicked" prefHeight="50.0" prefWidth="200.0" visible="false" />
+      <ListView fx:id="reziserListView" minHeight="-Infinity" onMouseClicked="#onReziserClicked" prefHeight="50.0" prefWidth="200.0" />
       <HBox alignment="CENTER_RIGHT" layoutX="25.0" layoutY="164.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
          <children>
             <Label text="Hudba" />
@@ -56,7 +56,7 @@
             <Button fx:id="pridatHudbuButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#pridatHudbuActionButton" prefWidth="30.0" text="+" />
          </children>
       </HBox>
-      <ListView fx:id="hudbaListView" minHeight="-Infinity" onMouseClicked="#onHudbaClicked" prefHeight="50.0" prefWidth="200.0" visible="false" />
+      <ListView fx:id="hudbaListView" minHeight="-Infinity" onMouseClicked="#onHudbaClicked" prefHeight="50.0" prefWidth="200.0" />
       <HBox alignment="CENTER_RIGHT" layoutX="25.0" layoutY="236.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
          <children>
             <Label text="Herci" />
@@ -64,7 +64,7 @@
             <Button fx:id="pridatHercaButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#pridatHercaActionButton" prefWidth="30.0" text="+" />
          </children>
       </HBox>
-      <ListView fx:id="herciListView" minHeight="-Infinity" onMouseClicked="#onHerciClicked" prefHeight="50.0" prefWidth="200.0" visible="false" />
+      <ListView fx:id="herciListView" minHeight="-Infinity" onMouseClicked="#onHerciClicked" prefHeight="50.0" prefWidth="200.0"/>
       <HBox alignment="CENTER_RIGHT" layoutX="25.0" layoutY="272.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
          <children>
             <Button fx:id="ulozitButton" mnemonicParsing="false" onAction="#ulozitActionButton" text="Uložiť" />

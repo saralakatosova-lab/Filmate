@@ -24,7 +24,8 @@ public class MysqlInterpretVoFilmeDao implements InterpretVoFilmeDao{
         return interpreti;
     };
 
-    private final String queryInterpret = "SELECT if.id, if.film_id, if.interpret_id, if.rola, i.id i_id, i.meno i_meno, i.priezvisko i_priezvisko FROM interpreti_vo_filme";
+    private final String queryInterpret = "SELECT ivf.id, ivf.film_id, ivf.interpret_id, ivf.rola, i.id i_id, i.meno i_meno, i.priezvisko i_priezvisko FROM interpreti_vo_filme ivf"
+            + " JOIN interpret i ON i.id = ivf.interpret_id";
 
     @Override
     public void vytvorInterpretaVoFilme(Long filmId, List<Interpret> interpreti, Rola rola) {
@@ -35,11 +36,11 @@ public class MysqlInterpretVoFilmeDao implements InterpretVoFilmeDao{
 
     @Override
     public InterpretVoFilme najdiPodlaId(Long idInterpretaVoFilme) {
-       return jdbcOperations.query(queryInterpret + " WHERE if.id = ?", resultSetExtractor, idInterpretaVoFilme).getFirst();
+       return jdbcOperations.query(queryInterpret + " WHERE ivf.id = ?", resultSetExtractor, idInterpretaVoFilme).getFirst();
     }
 
     @Override
     public List<InterpretVoFilme> najdiInterpretovFilmu(Long filmId) {
-        return jdbcOperations.query(queryInterpret + " WHERE if.film_id = ?", resultSetExtractor, filmId);
+        return jdbcOperations.query(queryInterpret + " WHERE ivf.film_id = ?" + " ORDER BY i_priezvisko, i_meno", resultSetExtractor, filmId);
     }
 }

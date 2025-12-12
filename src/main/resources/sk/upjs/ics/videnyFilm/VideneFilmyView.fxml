@@ -35,7 +35,8 @@
         </HBox>
     </bottom>
     <center>
-        <ListView fx:id="pozreteFilmyListView" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+        <Label fx:id="hlaskaLabel" text="Zatial ziadne videne filmy" prefWidth="200.0" BorderPane.alignment="CENTER" visible="false" />
+        <ListView fx:id="pozreteFilmyListView" onMouseClicked="#onVideneFilmyClicked" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
     </center>
     <top>
         <HBox alignment="CENTER" prefHeight="40.0" prefWidth="600.0" BorderPane.alignment="CENTER">
