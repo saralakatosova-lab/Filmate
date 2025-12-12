@@ -118,7 +118,7 @@ public class FilmViewController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getNazov() + "     dĺžka filmu: " + item.getDlzkaFilmu() + "     rok vydania: " + item.getRokVydania());
+                    setText(item.getNazov() + " (" + item.getRokVydania() + ")");
                 }
             }
         });

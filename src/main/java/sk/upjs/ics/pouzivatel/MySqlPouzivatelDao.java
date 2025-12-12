@@ -27,10 +27,12 @@ public class MySqlPouzivatelDao implements PouzivatelDao {
     @Override
     public void vytvorPouzivatela(Long id, String username, String heslo) {
         jdbcOperations.update(
-                "INSERT INTO pouzivatel(id, username, heslo) VALUES (?, ?, ?)",
+                "INSERT INTO pouzivatel(id, username, heslo, jazyk, motiv) VALUES (?, ?, ?, ?, ?)",
                 id,
                 username,
-                heslo
+                heslo,
+                0,
+                0
         );
     }
 

@@ -36,14 +36,14 @@
             <Button fx:id="pridanieNovehoFilmuButton" mnemonicParsing="false" onAction="#pridanieNovehoFilmuActionButton" text="+" />
          </children>
       </HBox>
-      <ListView fx:id="filmyListView" maxHeight="-Infinity" minHeight="-Infinity" onMouseClicked="#onFilmyClicked" prefHeight="50.0" prefWidth="200.0" visible="false" />
+      <ListView fx:id="filmyListView" maxHeight="-Infinity" minHeight="-Infinity" onMouseClicked="#onFilmyClicked" prefHeight="50.0" prefWidth="200.0" />
       <HBox alignment="CENTER_LEFT" prefHeight="25.0" prefWidth="200.0" spacing="20.0">
          <children>
             <Label text="Používatelia" />
             <ComboBox fx:id="pouzivateliaComboBox" onAction="#onPouzivateliaComboBoxAction" prefHeight="26.0" prefWidth="345.0" />
          </children>
       </HBox>
-      <ListView fx:id="pouzivateliaListView" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#onPouzivatelClicked" prefHeight="50.0" prefWidth="200.0" visible="false" />
+      <ListView fx:id="pouzivateliaListView" minHeight="-Infinity" minWidth="-Infinity" onMouseClicked="#onPouzivatelClicked" prefHeight="50.0" prefWidth="200.0" />
       <HBox alignment="BOTTOM_RIGHT" prefHeight="25.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
          <children>
             <Button fx:id="ulozitButton" alignment="CENTER_RIGHT" contentDisplay="RIGHT" mnemonicParsing="false" onAction="#ulozitActionButton" text="Uložiť" />

@@ -1,5 +1,6 @@
 package sk.upjs.ics.film;
 
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -9,6 +10,9 @@ import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.StringConverter;
+import org.kordamp.ikonli.bootstrapicons.BootstrapIcons;
+import org.kordamp.ikonli.javafx.FontIcon;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.pouzivatel.ZdielanieViewController;
 import sk.upjs.ics.security.Auth;
@@ -16,6 +20,7 @@ import sk.upjs.ics.spravaZoznamov.SpravaZoznamov;
 import sk.upjs.ics.spravaZoznamov.SpravaZoznamovDao;
 import sk.upjs.ics.videnyFilm.PridanieVidenehoFilmuViewController;
 import sk.upjs.ics.zoznamFilmov.ZoznamFilmov;
+import sk.upjs.ics.zoznamFilmov.ZoznamFilmovDao;
 
 import java.io.IOException;
 
@@ -23,6 +28,8 @@ public class FilmyVZoznameViewController {
 
     private final FilmyVZoznameModel model = new FilmyVZoznameModel();
     private final SpravaZoznamovDao spravaZoznamovDao = Factory.INSTANCE.getSpravaZoznamovDao();
+    private final ZoznamFilmovDao zoznamFilmovDao = Factory.INSTANCE.getZoznamFilmovDao();
+    private final FilmDao filmDao = Factory.INSTANCE.getFilmDao();
 
     @FXML
     private VBox filmyVBox;
@@ -70,19 +77,20 @@ public class FilmyVZoznameViewController {
 
         stage.showAndWait();
 
-        if(controller.isJeUlozene()){
+        if(controller.getFilm()!=null){
+            zoznamFilmovDao.pridajFilmDoZoznamu(model.getZf(),controller.getFilm());
             nacitaj(model.getZf());
         }
-
     }
     @FXML
-    void PotvrditPridanieActionButton(ActionEvent event) {}
+    void PotvrditPridanieActionButton(ActionEvent event) {
+        zoznamFilmovDao.pridajFilmDoZoznamu(model.getZf(), model.getPridanyFilm());
+        nacitaj(model.getZf());
+    }
+
     @FXML
     void onFilmComboBox(ActionEvent event){
-
-//        var film = filmComboBox.getValue();
-//        model.getZf().getZoznamFilmov().add(film);
-//        nacitaj(model.getZf());
+        model.setPridanyFilm(filmComboBox.getValue());
     }
 
     @FXML
@@ -101,8 +109,6 @@ public class FilmyVZoznameViewController {
         } catch (IOException e) {
             throw new RuntimeException("Nepodarilo sa nacitat ZdielanieView.fxml", e);
         }
-
-
         var controller = (ZdielanieViewController) loader.getController();
         controller.setZoznam(model.getZf());
 
@@ -122,8 +128,9 @@ public class FilmyVZoznameViewController {
 
         nazovZoznamuLabel.setText(aktualnyZoznamFilmov.getNazov());
         popisLabel.setText(aktualnyZoznamFilmov.getPopis());
+        filmyVBox.getChildren().clear();
         for (var film : aktualnyZoznamFilmov.getZoznamFilmov()) {
-            var checkBox = new CheckBox(film.getNazov() + "     dĺžka filmu: " + film.getDlzkaFilmu() + "     rok vydania: " + film.getRokVydania());
+            var checkBox = new CheckBox(film.getNazov() + " (" + film.getRokVydania() +  ") ");
             var property = model.videnyFilm(film);
             checkBox.selectedProperty().bindBidirectional(property);
             if(property.get()){
@@ -148,9 +155,6 @@ public class FilmyVZoznameViewController {
             SpravaZoznamov spravaZoznamu = spravaZoznamovDao.najdiZoznamNaSpravu(aktualnyZoznamFilmov.getId(), Auth.INSTANCE.getAktualnyPouzivatel().getId());
             if(!spravaZoznamu.isVlastnik()){
                 zdielatZoznamButton.setDisable(true);
-                pridatNovyFilmButton.setDisable(true);
-                potvrdeniePridaniaFilmuButton.setDisable(true);
-                filmComboBox.setDisable(true);
             }
         }
     }
@@ -179,6 +183,34 @@ public class FilmyVZoznameViewController {
         } catch (IOException e) {
             throw new RuntimeException("Nepodarilo sa nacitat PridanieVidenehoFilmuView.fxml", e);
         }
+    }
+
+    @FXML
+    void initialize() {
+        filmComboBox.setConverter(new StringConverter<>() {
+            @Override
+            public String toString(Film film) {
+                if (film == null) {
+                    return "";
+                }
+                return film.getNazov() + " (" + film.getRokVydania() + ")";
+            }
+
+            @Override
+            public Film fromString(String s) {
+                for (Film film : filmComboBox.getItems()) {
+                    if ((film.getNazov() + " (" + film.getRokVydania() + ")").equals(s)) {
+                        return film;
+                    }
+                }
+                return null;
+            }
+        });
+
+        var filmyZDao = FXCollections.observableArrayList(filmDao.findAll());
+        filmComboBox.getItems().addAll(filmyZDao);
+
+        potvrdeniePridaniaFilmuButton.setGraphic(FontIcon.of(BootstrapIcons.CHECK));
     }
 }
 

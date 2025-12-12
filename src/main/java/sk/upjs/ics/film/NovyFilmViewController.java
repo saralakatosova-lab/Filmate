@@ -16,15 +16,15 @@ import lombok.Getter;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.interpret.Interpret;
 import sk.upjs.ics.interpret.InterpretDao;
-import sk.upjs.ics.interpretVoFilme.InterpretVoFilme;
 import sk.upjs.ics.interpretVoFilme.InterpretVoFilmeDao;
+import sk.upjs.ics.interpretVoFilme.Rola;
 import sk.upjs.ics.krajina.Krajina;
 import sk.upjs.ics.krajina.KrajinaDao;
-import sk.upjs.ics.pouzivatel.Pouzivatel;
 import sk.upjs.ics.zaner.Zaner;
 import sk.upjs.ics.zaner.ZanerDao;
 
 import java.io.IOException;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -34,54 +34,36 @@ public class NovyFilmViewController {
     private final InterpretDao interpretDao = Factory.INSTANCE.getInterpretDao();
     private final ZanerDao zanerDao = Factory.INSTANCE.getZanerDao();
     private final KrajinaDao krajinaDao = Factory.INSTANCE.getKrajinaDao();
+    private final FilmDao filmDao = Factory.INSTANCE.getFilmDao();
 
-    private final List<Interpret> reziseri = new ArrayList<>();
-    private final List<Interpret> hudba = new ArrayList<>();
-    private final List<Interpret> herci = new ArrayList<>();
-
-    private final List<Zaner> zanre = new ArrayList<>();
+    private final ObservableList<Interpret> reziseri = FXCollections.observableArrayList();
+    private final ObservableList<Interpret> hudba = FXCollections.observableArrayList();
+    private final ObservableList<Interpret> herci = FXCollections.observableArrayList();
 
     @Getter
-    private boolean jeUlozene = false;
+    private Film film;
 
     @FXML
     private ListView<Interpret> reziserListView;
 
-    @FXML
-    void onReziserClicked(ActionEvent event) {
-        reziseri.add(reziserComboBox.getValue());
-        nacitajReziserov();
+    void alertOkno(){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Chyba");
+        alert.setHeaderText("Interpret uz bol pridany!");
+        alert.showAndWait();
     }
 
     @FXML
     private ListView<Interpret> hudbaListView;
 
     @FXML
-    void onHudbaClicked(ActionEvent event) {
-        hudba.add(hudbaComboBox.getValue());
-        nacitajHudbu();
-    }
-
-    @FXML
     private ListView<Interpret> herciListView;
 
     @FXML
-    void onHerciClicked(ActionEvent event) {
-        herci.add(herciComboBox.getValue());
-        nacitajHercov();
-    }
-
-    @FXML
-    private ListView<Zaner> zanerListView;
-
-    @FXML
-    void onZanerClicked(ActionEvent event) {
-        zanre.add(zanerComboBox.getValue());
-        nacitajZanre();
-    }
-
-    @FXML
     private TextField dlzkaFilmuTextView;
+
+    @FXML
+    private ComboBox<Interpret> reziserComboBox;
 
     @FXML
     private ComboBox<Interpret> herciComboBox;
@@ -90,10 +72,10 @@ public class NovyFilmViewController {
     private ComboBox<Interpret> hudbaComboBox;
 
     @FXML
-    private ChoiceBox<Krajina> krajinaChoiceBox;
+    private ComboBox<Krajina> krajinaComboBox;
 
     @FXML
-    private ComboBox<Interpret> reziserComboBox;
+    private ComboBox<Zaner> zanerComboBox;
 
     @FXML
     private TextField nazovFilmuTextField;
@@ -107,18 +89,14 @@ public class NovyFilmViewController {
     @FXML
     private Button pridatReziseraButton;
 
-
     @FXML
     private TextField rokVydaniaTextField;
 
     @FXML
     private Button ulozitButton;
 
-    @FXML
-    private ComboBox<Zaner> zanerComboBox;
 
-    @FXML
-    void pridatHercaActionButton(ActionEvent event) {
+    private Interpret otvorOknoInterpret(){
         var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/InterpretView.fxml"));
 
         Parent pane;
@@ -128,152 +106,115 @@ public class NovyFilmViewController {
             throw new RuntimeException("Nepodarilo sa nacitat InterpretView.fxml", e);
         }
 
+        InterpretViewController controller = loader.getController();
+
         var scene = new Scene(pane);
         var stage = new Stage();
 
         stage.initModality(Modality.APPLICATION_MODAL);
 
-        stage.setTitle("Herec");
+        stage.setTitle("Interpret");
 
         stage.setScene(scene);
 
         stage.showAndWait();
+        return controller.getInterpret();
+    }
+
+    @FXML
+    void pridatHercaActionButton(ActionEvent event) {
+        Interpret interpret = otvorOknoInterpret();
+        if(interpret != null){
+            herci.add(interpret);
+            var interpreti = interpretDao.findAll();
+            herciComboBox.getItems().clear();
+            herciComboBox.getItems().addAll(interpreti);
+            hudbaComboBox.getItems().clear();
+            hudbaComboBox.getItems().addAll(interpreti);
+            reziserComboBox.getItems().clear();
+            reziserComboBox.getItems().addAll(interpreti);
+        }
     }
 
     @FXML
     void pridatHudbuActionButton(ActionEvent event) {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/InterpretView.fxml"));
-
-        Parent pane;
-        try {
-            pane = loader.load();
-        } catch (IOException e) {
-            throw new RuntimeException("Nepodarilo sa nacitat InterpretView.fxml", e);
+        Interpret interpret = otvorOknoInterpret();
+        if(interpret != null){
+            hudba.add(interpret);
+            var interpreti = interpretDao.findAll();
+            herciComboBox.getItems().clear();
+            herciComboBox.getItems().addAll(interpreti);
+            hudbaComboBox.getItems().clear();
+            hudbaComboBox.getItems().addAll(interpreti);
+            reziserComboBox.getItems().clear();
+            reziserComboBox.getItems().addAll(interpreti);
         }
-
-        var scene = new Scene(pane);
-        var stage = new Stage();
-
-        stage.initModality(Modality.APPLICATION_MODAL);
-
-        stage.setTitle("Hudba");
-
-        stage.setScene(scene);
-
-        stage.showAndWait();
     }
 
     @FXML
     void pridatReziseraActionButton(ActionEvent event) {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/InterpretView.fxml"));
-
-        Parent pane;
-        try {
-            pane = loader.load();
-        } catch (IOException e) {
-            throw new RuntimeException("Nepodarilo sa nacitat InterpretView.fxml", e);
+        Interpret interpret = otvorOknoInterpret();
+        if(interpret != null){
+            reziseri.add(interpret);
+            var interpreti = interpretDao.findAll();
+            herciComboBox.getItems().clear();
+            herciComboBox.getItems().addAll(interpreti);
+            hudbaComboBox.getItems().clear();
+            hudbaComboBox.getItems().addAll(interpreti);
+            reziserComboBox.getItems().clear();
+            reziserComboBox.getItems().addAll(interpreti);
         }
-
-        var scene = new Scene(pane);
-        var stage = new Stage();
-
-        stage.initModality(Modality.APPLICATION_MODAL);
-
-        stage.setTitle("Reziser");
-
-        stage.setScene(scene);
-
-        stage.showAndWait();
     }
 
     @FXML
     void herciComboBoxAction(ActionEvent event) {
-        herci.add(herciComboBox.getValue());
-        nacitajHercov();
+        var vyber = herciComboBox.getValue();
+        if (herci.contains(vyber)) {
+            alertOkno();
+            return;
+        }
+        herci.add(vyber);
     }
 
     @FXML
     void onHerciClicked(MouseEvent event) {
         if (event.getClickCount() == 2) {
             herci.remove(herciListView.getSelectionModel().getSelectedItem());
-            nacitajHercov();
         }
     }
 
     @FXML
     void hudbaComboBoxAction(ActionEvent event) {
-        hudba.add(hudbaComboBox.getValue());
-        nacitajHudbu();
+        var vyber = hudbaComboBox.getValue();
+        if (hudba.contains(vyber)) {
+            alertOkno();
+            return;
+        }
+        hudba.add(vyber);
     }
 
     @FXML
     void onHudbaClicked(MouseEvent event) {
         if (event.getClickCount() == 2) {
             hudba.remove(hudbaListView.getSelectionModel().getSelectedItem());
-            nacitajHudbu();
         }
     }
 
     @FXML
     void reziserComboBoxAction(ActionEvent event) {
-        reziseri.add(reziserComboBox.getValue());
-        nacitajReziserov();
+        var vyber = reziserComboBox.getValue();
+        if (reziseri.contains(vyber)) {
+            alertOkno();
+            return;
+        }
+        reziseri.add(vyber);
     }
 
     @FXML
     void onReziserClicked(MouseEvent event) {
         if (event.getClickCount() == 2) {
             reziseri.remove(reziserListView.getSelectionModel().getSelectedItem());
-            nacitajReziserov();
         }
-    }
-
-    @FXML
-    void zanerComboBoxAction(ActionEvent event) {
-        zanre.add(zanerComboBox.getValue());
-        nacitajZanre();
-    }
-
-    @FXML
-    void onZanerClicked(MouseEvent event) {
-        if (event.getClickCount() == 2) {
-            zanre.remove(zanerListView.getSelectionModel().getSelectedItem());
-            nacitajZanre();
-        }
-    }
-
-    @FXML
-    void ulozitActionButton(ActionEvent event) {
-        jeUlozene=true;
-        ulozitButton.getScene().getWindow().hide();
-    }
-
-    private void nacitajReziserov() {
-        reziserListView.setVisible(true);
-        reziserListView.getItems().clear();
-        ObservableList<Interpret> reziseriOL = FXCollections.observableArrayList(reziseri);
-        reziserListView.getItems().addAll(reziseriOL);
-    }
-
-    private void nacitajHudbu() {
-        hudbaListView.setVisible(true);
-        hudbaListView.getItems().clear();
-        ObservableList<Interpret> hudbaOL = FXCollections.observableArrayList(hudba);
-        hudbaListView.getItems().addAll(hudbaOL);
-    }
-
-    private void nacitajHercov() {
-        herciListView.setVisible(true);
-        herciListView.getItems().clear();
-        ObservableList<Interpret> herciOL = FXCollections.observableArrayList(herci);
-        herciListView.getItems().addAll(herciOL);
-    }
-
-    private void nacitajZanre() {
-        zanerListView.setVisible(true);
-        zanerListView.getItems().clear();
-        ObservableList<Zaner> zanreOL = FXCollections.observableArrayList(zanre);
-        zanerListView.getItems().addAll(zanreOL);
     }
 
     @FXML
@@ -284,14 +225,13 @@ public class NovyFilmViewController {
                 if (interpret == null) {
                     return "";
                 }
-
-                return interpret.getMeno() + " " +interpret.getPriezvisko();
+                return interpret.getMeno() + " " + interpret.getPriezvisko();
             }
 
             @Override
             public Interpret fromString(String s) {
                 for (Interpret ivf : herciComboBox.getItems()) {
-                    if ((ivf.getMeno() + " " +ivf.getPriezvisko()).equals(s)) {
+                    if ((ivf.getMeno() + " " + ivf.getPriezvisko()).equals(s)) {
                         return ivf;
                     }
                 }
@@ -306,13 +246,13 @@ public class NovyFilmViewController {
                     return "";
                 }
 
-                return interpret.getMeno() + " " +interpret.getPriezvisko();
+                return interpret.getMeno() + " " + interpret.getPriezvisko();
             }
 
             @Override
             public Interpret fromString(String s) {
                 for (Interpret ivf : hudbaComboBox.getItems()) {
-                    if ((ivf.getMeno() + " " +ivf.getPriezvisko()).equals(s)) {
+                    if ((ivf.getMeno() + " " + ivf.getPriezvisko()).equals(s)) {
                         return ivf;
                     }
                 }
@@ -327,13 +267,13 @@ public class NovyFilmViewController {
                     return "";
                 }
 
-                return interpret.getMeno() + " " +interpret.getPriezvisko();
+                return interpret.getMeno() + " " + interpret.getPriezvisko();
             }
 
             @Override
             public Interpret fromString(String s) {
                 for (Interpret ivf : reziserComboBox.getItems()) {
-                    if ((ivf.getMeno() + " " +ivf.getPriezvisko()).equals(s)) {
+                    if ((ivf.getMeno() + " " + ivf.getPriezvisko()).equals(s)) {
                         return ivf;
                     }
                 }
@@ -362,7 +302,7 @@ public class NovyFilmViewController {
             }
         });
 
-        krajinaChoiceBox.setConverter(new StringConverter<>() {
+        krajinaComboBox.setConverter(new StringConverter<>() {
             @Override
             public String toString(Krajina krajina) {
                 if (krajina == null) {
@@ -374,7 +314,7 @@ public class NovyFilmViewController {
 
             @Override
             public Krajina fromString(String s) {
-                for (Krajina k : krajinaChoiceBox.getItems()) {
+                for (Krajina k : krajinaComboBox.getItems()) {
                     if (k.getKrajina().equals(s)) {
                         return k;
                     }
@@ -422,19 +362,6 @@ public class NovyFilmViewController {
             }
         });
 
-        zanerListView.setCellFactory(lv -> new ListCell<Zaner>() {
-            @Override
-            protected void updateItem(Zaner zaner, boolean empty) {
-                super.updateItem(zaner, empty);
-
-                if (empty || zaner == null) {
-                    setText(null);
-                } else {
-                    setText(zaner.getNazov());
-                }
-            }
-        });
-
         var interpreti = interpretDao.findAll();
         herciComboBox.getItems().addAll(interpreti);
         hudbaComboBox.getItems().addAll(interpreti);
@@ -444,7 +371,38 @@ public class NovyFilmViewController {
         zanerComboBox.getItems().addAll(zanreZDao);
 
         var krajiny = krajinaDao.findAll();
-        krajinaChoiceBox.getItems().addAll(krajiny);
+        krajinaComboBox.getItems().addAll(krajiny);
+
+        herciListView.setItems(herci);
+        hudbaListView.setItems(hudba);
+        reziserListView.setItems(reziseri);
+    }
+
+    @FXML
+    void ulozitActionButton(ActionEvent event) {
+        if (nazovFilmuTextField.getText() == null || nazovFilmuTextField.getText().isBlank()
+                || rokVydaniaTextField.getText() == null || rokVydaniaTextField.getText().isBlank()
+                || dlzkaFilmuTextView.getText() == null || dlzkaFilmuTextView.getText().isBlank()
+                || krajinaComboBox.getItems() == null || zanerComboBox.getItems() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Nie je možné uložiť!");
+            alert.setContentText("Vyplň všetky povinne polia.");
+            alert.show();
+            return;
+        }
+        var filmik = new Film();
+        filmik.setNazov(nazovFilmuTextField.getText());
+        filmik.setRokVydania(Integer.parseInt(rokVydaniaTextField.getText()));
+        filmik.setDlzkaFilmu(LocalTime.parse(dlzkaFilmuTextView.getText()));
+        filmik.setKrajinaPovodu(krajinaComboBox.getValue());
+        filmik.setZaner(zanerComboBox.getValue());
+        filmDao.vytvorFilm(filmik);
+        interpretVoFilmeDao.vytvorInterpretaVoFilme(filmik.getId(), reziseri, Rola.REZISER);
+        interpretVoFilmeDao.vytvorInterpretaVoFilme(filmik.getId(), hudba, Rola.HUDBA);
+        interpretVoFilmeDao.vytvorInterpretaVoFilme(filmik.getId(), herci, Rola.HEREC);
+        this.film=filmik;
+        ulozitButton.getScene().getWindow().hide();
     }
 
 }

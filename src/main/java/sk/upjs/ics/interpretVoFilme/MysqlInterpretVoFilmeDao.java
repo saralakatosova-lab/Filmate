@@ -27,19 +27,10 @@ public class MysqlInterpretVoFilmeDao implements InterpretVoFilmeDao{
     private final String queryInterpret = "SELECT if.id, if.film_id, if.interpret_id, if.rola, i.id i_id, i.meno i_meno, i.priezvisko i_priezvisko FROM interpreti_vo_filme";
 
     @Override
-    public void vytvorInterpretaVoFilme(Long filmId, InterpretVoFilme interpretVoFilme) {
-        KeyHolder keyHolder = new GeneratedKeyHolder();
-        jdbcOperations.update(connection->{
-            PreparedStatement ps = connection.prepareStatement(
-                    "INSERT INTO interpreti_vo_filme (film_id, interpret_id, rola)" + " VALUES (?,?,?)", Statement.RETURN_GENERATED_KEYS);
-            ps.setLong(1, filmId);
-            ps.setLong(2, interpretVoFilme.getInterpret().getId());
-            ps.setString(3, interpretVoFilme.getRola().toString());
-            return ps;}, keyHolder);
-
-        long id = keyHolder.getKey().longValue();
-
-        interpretVoFilme.setId(id);
+    public void vytvorInterpretaVoFilme(Long filmId, List<Interpret> interpreti, Rola rola) {
+        for(var interpret: interpreti){
+            jdbcOperations.update("INSERT INTO interpreti_vo_filme (film_id, interpret_id, rola)" + " VALUES (?,?,?)", filmId, interpret.getId(), rola.toString());
+        }
     }
 
     @Override

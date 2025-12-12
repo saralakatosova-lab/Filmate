@@ -3,6 +3,7 @@ package sk.upjs.ics.film;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import lombok.Getter;
+import lombok.Setter;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.security.Auth;
 import sk.upjs.ics.videnyFilm.VidenyFilm;
@@ -20,7 +21,9 @@ public class FilmyVZoznameModel {
     private ZoznamFilmov zf = null;
     private final Map<Film, BooleanProperty> videnyFilm = new HashMap<>();
     private final VidenyFilmDao videnyFilmDao = Factory.INSTANCE.getVidenyFilmDao();
-    private boolean novyFilm;
+
+    @Setter @Getter
+    private Film pridanyFilm;
 
 
     public void nacitaj(ZoznamFilmov aktualnyZoznamFilmov) {

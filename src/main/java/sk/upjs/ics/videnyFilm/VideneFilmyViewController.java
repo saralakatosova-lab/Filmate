@@ -106,7 +106,7 @@ public class VideneFilmyViewController {
     }
 
     @FXML
-    void initialize(){
+    void initialize() {
         videneFilmyButton.setDisable(true);
 
         pozreteFilmyListView.setCellFactory(param -> new ListCell<>() {
@@ -117,8 +117,9 @@ public class VideneFilmyViewController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getFilm().getNazov() + " dátum pozretia: " + item.getDatumPozretia() +
-                            " hodnotenie: " + item.getHodnotenie());
+                    setText(item.getFilm().getNazov() + "   (" + item.getDatumPozretia().getDayOfMonth() + ". " +
+                            item.getDatumPozretia().getMonthValue() + ". " + item.getDatumPozretia().getYear() +
+                            ")   hodnotenie: " + item.getHodnotenie());
                 }
             }
         });

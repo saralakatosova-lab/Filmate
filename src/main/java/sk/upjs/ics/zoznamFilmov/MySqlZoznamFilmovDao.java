@@ -62,6 +62,13 @@ public class MySqlZoznamFilmovDao implements ZoznamFilmovDao {
     }
 
     @Override
+    public void pridajFilmDoZoznamu(ZoznamFilmov zf, Film film) {
+        jdbcOperations.update("INSERT INTO filmy_v_zozname(zoznam_filmov_id, film_id) " +
+                "VALUES (?,?)", zf.getId(), film.getId());
+        zf.getZoznamFilmov().add(film);
+    }
+
+    @Override
     public ZoznamFilmov najdiPodlaId(Long idZoznamu) {
         List<ZoznamFilmov> zoznam = jdbcOperations.query(selectZoznamyQuery + "WHERE id = ?", resultSetExtractor, idZoznamu);
         return zoznam.getFirst();

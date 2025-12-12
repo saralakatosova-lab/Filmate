@@ -2,11 +2,7 @@ package sk.upjs.ics.security;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.PasswordField;
-import javafx.scene.control.TextField;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import org.springframework.security.crypto.bcrypt.BCrypt;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.pouzivatel.PouzivatelDao;
@@ -58,15 +54,33 @@ public class LoginViewController {
             } else{
                 aktualnyPouzivatel.setId(1L);
             }
-
-            aktualnyPouzivatel.setUsername(usernameTextField.getText());
+            var username = usernameTextField.getText();
+            if(username.length() < 4){
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Chyba");
+                alert.setHeaderText("Username musi mat aspon 4 znaky!");
+                alert.showAndWait();
+                usernameTextField.setText("");
+                hesloPasswordField.setText("");
+                return;
+            }
+            aktualnyPouzivatel.setUsername(username);
 
             var aktualnyPouzivatelSHeslom = new AktualnyPouzivatelSHeslom();
             aktualnyPouzivatelSHeslom.setAktualnyPouzivatel(aktualnyPouzivatel);
+            var heslo = hesloPasswordField.getText();
+            if(heslo.length() < 6){
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Chyba");
+                alert.setHeaderText("Heslo je prilis kratke!");
+                alert.showAndWait();
+                hesloPasswordField.setText("");
+                return;
+            }
             var salt = BCrypt.gensalt();
-            var heslo = BCrypt.hashpw(hesloPasswordField.getText(),salt);
+            var hesloSHashom = BCrypt.hashpw(heslo,salt);
             aktualnyPouzivatelSHeslom.setHeslo(heslo);
-            pouzivatelDao.vytvorPouzivatela(aktualnyPouzivatel.getId(), aktualnyPouzivatel.getUsername(), heslo);
+            pouzivatelDao.vytvorPouzivatela(aktualnyPouzivatel.getId(), aktualnyPouzivatel.getUsername(), hesloSHashom);
 
             Auth.INSTANCE.setAktualnyPouzivatel(aktualnyPouzivatel);
             nespravneHesloLabel.getScene().getWindow().hide();
@@ -80,6 +94,8 @@ public class LoginViewController {
                 aktualnyPouzivatel = authDao.authenticate(username, heslo);
             } catch (AuthenticationException e) {
                 nespravneHesloLabel.setText(e.getMessage());
+                hesloPasswordField.setText("");
+
                 return;
             }
 

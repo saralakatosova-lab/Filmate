@@ -2,7 +2,6 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
@@ -33,16 +32,15 @@
       <HBox alignment="CENTER_RIGHT" layoutX="25.0" layoutY="200.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
          <children>
             <Label text="Krajina" />
-            <ChoiceBox fx:id="krajinaChoiceBox" prefHeight="26.0" prefWidth="290.0" />
+            <ComboBox fx:id="krajinaComboBox" prefHeight="26.0" prefWidth="290.0" />
          </children>
       </HBox>
       <HBox alignment="CENTER_RIGHT" layoutX="25.0" layoutY="92.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
          <children>
             <Label text="Žáner" />
-            <ComboBox fx:id="zanerComboBox" onAction="#zanerComboBoxAction" prefHeight="26.0" prefWidth="290.0" />
+            <ComboBox fx:id="zanerComboBox" prefHeight="26.0" prefWidth="290.0" />
          </children>
       </HBox>
-      <ListView fx:id="zanerListView" minHeight="-Infinity" onMouseClicked="#onZanerClicked" prefHeight="50.0" prefWidth="200.0" visible="false" />
       <HBox alignment="CENTER_RIGHT" layoutX="25.0" layoutY="128.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
          <children>
             <Label text="Režisér" />

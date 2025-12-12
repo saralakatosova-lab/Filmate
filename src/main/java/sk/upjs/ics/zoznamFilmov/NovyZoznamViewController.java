@@ -15,6 +15,8 @@ import javafx.util.StringConverter;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.film.Film;
 import sk.upjs.ics.film.FilmDao;
+import sk.upjs.ics.film.InterpretViewController;
+import sk.upjs.ics.film.NovyFilmViewController;
 import sk.upjs.ics.pouzivatel.Pouzivatel;
 import sk.upjs.ics.pouzivatel.PouzivatelDao;
 import sk.upjs.ics.spravaZoznamov.SpravaZoznamovDao;
@@ -29,8 +31,8 @@ public class NovyZoznamViewController {
     private final PouzivatelDao pouzivatelDao = Factory.INSTANCE.getPouzivatelDao();
     private final FilmDao filmDao = Factory.INSTANCE.getFilmDao();
 
-    private final List<Film> filmy = new ArrayList<>();
-    private final List<Pouzivatel> pouzivatelia = new ArrayList<>();
+    private final ObservableList<Film> filmy = FXCollections.observableArrayList(new ArrayList<>());
+    private final ObservableList<Pouzivatel> pouzivatelia = FXCollections.observableArrayList(new ArrayList<>());
 
     @FXML
     private ListView<Film> filmyListView;
@@ -58,29 +60,47 @@ public class NovyZoznamViewController {
 
     @FXML
     void onFilmyComboBoxAction(ActionEvent event) {
-        filmy.add(filmyComboBox.getValue());
-        nacitajFilmy();
+        var vybrany = filmyComboBox.getValue();
+        if (vybrany != null) {
+            if(filmy.contains(vybrany)){
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Chyba");
+                alert.setHeaderText("Film uz bol pridany!");
+                alert.show();
+            } else {
+                filmy.add(vybrany);
+            }
+        }
     }
 
     @FXML
     void onFilmyClicked(MouseEvent event) {
+        var vybrany = filmyListView.getSelectionModel().getSelectedItem();
         if (event.getClickCount() == 2) {
-            filmy.remove(filmyListView.getSelectionModel().getSelectedItem());
-            nacitajFilmy();
+            filmy.remove(vybrany);
         }
     }
 
     @FXML
     void onPouzivateliaComboBoxAction(ActionEvent event) {
-        pouzivatelia.add(pouzivateliaComboBox.getValue());
-        nacitajPouzivatelov();
+        var vybrany = pouzivateliaComboBox.getValue();
+        if (vybrany!=null) {
+            if(pouzivatelia.contains(vybrany)){
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Chyba");
+                alert.setHeaderText("Pouzivatel uz bol pridany!");
+                alert.show();
+            } else {
+                pouzivatelia.add(vybrany);
+            }
+        }
     }
 
     @FXML
     void onPouzivatelClicked(MouseEvent event) {
+        var vybrany = pouzivateliaListView.getSelectionModel().getSelectedItem();
         if (event.getClickCount() == 2) {
-            pouzivatelia.remove(pouzivateliaListView.getSelectionModel().getSelectedItem());
-            nacitajPouzivatelov();
+            pouzivatelia.remove(vybrany);
         }
     }
 
@@ -94,6 +114,8 @@ public class NovyZoznamViewController {
         } catch (IOException e) {
             throw new RuntimeException("Nepodarilo sa nacitat NovyFilmView.fxml", e);
         }
+        NovyFilmViewController controller = loader.getController();
+
 
         var scene = new Scene(pane);
         var stage = new Stage();
@@ -103,6 +125,12 @@ public class NovyZoznamViewController {
         stage.setScene(scene);
 
         stage.showAndWait();
+        if(controller.getFilm() != null){
+            filmy.add(controller.getFilm());
+            var filmyZDao = FXCollections.observableArrayList(filmDao.findAll());
+            filmyComboBox.getItems().clear();
+            filmyComboBox.getItems().addAll(filmyZDao);
+        }
     }
 
     @FXML
@@ -124,20 +152,6 @@ public class NovyZoznamViewController {
         spravaZoznamovDao.nastavSpravuZoznamu(zf, pouzivatelia);
 
         ulozitButton.getScene().getWindow().hide();
-    }
-
-    private void nacitajFilmy() {
-        filmyListView.setVisible(true);
-        filmyListView.getItems().clear();
-        ObservableList<Film> films = FXCollections.observableArrayList(filmy);
-        filmyListView.getItems().addAll(films);
-    }
-
-    private void nacitajPouzivatelov() {
-        pouzivateliaListView.setVisible(true);
-        pouzivateliaListView.getItems().clear();
-        ObservableList<Pouzivatel> films = FXCollections.observableArrayList(pouzivatelia);
-        pouzivateliaListView.getItems().addAll(films);
     }
 
     @FXML
@@ -176,7 +190,7 @@ public class NovyZoznamViewController {
             @Override
             public Film fromString(String string) {
                 for (Film film : filmyComboBox.getItems()) {
-                    if ((film.getNazov()+" (" + film.getRokVydania() + ") ").equals(string)) {
+                    if ((film.getNazov() + " (" + film.getRokVydania() + ") ").equals(string)) {
                         return film;
                     }
                 }
@@ -210,9 +224,13 @@ public class NovyZoznamViewController {
             }
         });
 
-        var pouzivatelia = pouzivatelDao.findAll();
-        pouzivateliaComboBox.getItems().addAll(pouzivatelia);
-        var filmy = filmDao.findAll();
-        filmyComboBox.getItems().addAll(filmy);
+        var pouzivateliaZDao = FXCollections.observableArrayList(pouzivatelDao.findAll());
+        pouzivateliaComboBox.getItems().addAll(pouzivateliaZDao);
+
+        var filmyZDao = FXCollections.observableArrayList(filmDao.findAll());
+        filmyComboBox.getItems().addAll(filmyZDao);
+
+        filmyListView.setItems(filmy);
+        pouzivateliaListView.setItems(pouzivatelia);
     }
 }
