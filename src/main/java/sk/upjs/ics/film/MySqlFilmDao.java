@@ -69,6 +69,20 @@ public class MySqlFilmDao implements FilmDao{
         return (jdbcOperations.query(selectFilmyQuery+" WHERE f.id = ?", resultSetExtractor, idFilmu)).getFirst();
     }
 
+    @Override
+    public List<Film> najdiVsetkyFilmyUlozeneVZoznamochPouzivatela(Long pouzivatelId) {
+        return jdbcOperations.query("SELECT DISTINCT" +
+                " f.id, f.nazov, f.rok_vydania, f.dlzka_filmu," +
+                " z.id AS z_id, z.nazov AS z_nazov," +
+                " k.id AS k_id, k.krajina AS k_krajina" +
+                " FROM film f" +
+                " JOIN zaner z ON z.id = f.zaner_id" +
+                " JOIN krajina_povodu k ON k.id = f.krajina_povodu_id" +
+                " JOIN filmy_v_zozname fvz ON fvz.film_id = f.id" +
+                " JOIN sprava_zoznamov sz ON sz.zoznam_filmov_id = fvz.zoznam_filmov_id" +
+                " WHERE sz.pouzivatel_id = ?", resultSetExtractor,pouzivatelId);
+    }
+
     //upravFilm
 
 }

@@ -148,6 +148,7 @@ public class VideneFilmyViewController {
             pozreteFilmyListView.setVisible(false);
         }else{
             hlaskaLabel.setVisible(false);
+            hlaskaLabel.setMaxHeight(0);
             pozreteFilmyListView.setVisible(true);
             pozreteFilmyModel.setPage(zoznamFilmovPage);
         }

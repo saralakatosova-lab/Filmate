@@ -9,6 +9,7 @@ public interface FilmDao {
     List<Film> findAll();
     List<Film> najdiVsetkyZoZoznamu(Long zoznamId);
     Film najdiPodlaId(Long idFilmu);
+    List<Film> najdiVsetkyFilmyUlozeneVZoznamochPouzivatela(Long pouzivatelId);
     // update
    // void upravFilm(Film film);
     //delete
