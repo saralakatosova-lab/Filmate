@@ -13,6 +13,7 @@ public interface SpravaZoznamovDao {
     List<SpravaZoznamov> findAllZobrazenePouzivatelom(Long id);
     List<SpravaZoznamov> findAllByPouzivatelId(Long id);
     SpravaZoznamov najdiZoznamNaSpravu(Long zoznamId, Long pouzivatelId);
+    Long najdiVlastnikaZoznamu(Long zoznamId);
     //u
     void zobrazenieZoznamu(int zobrazenie, Long id);
     //d

@@ -17,6 +17,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.security.Auth;
 import sk.upjs.ics.videnyFilm.VidenyFilm;
 import sk.upjs.ics.videnyFilm.VidenyFilmDao;
@@ -102,6 +103,8 @@ public class StatistikaViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
+
         databazaFilmovButton.getScene().getWindow().hide();
         stage.setTitle("Filmy");
 
@@ -124,6 +127,7 @@ public class StatistikaViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
 
         mojeZoznamyButton.getScene().getWindow().hide();
         stage.setTitle("Moje zoznamy");
@@ -147,6 +151,8 @@ public class StatistikaViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
+
         videneFilmyButton.getScene().getWindow().hide();
         stage.setTitle("Videné filmy");
 
@@ -181,7 +187,7 @@ public class StatistikaViewController {
         Map<String, Integer> mapaFilmov = statistikaService.vytvorMapuFilmov(videneFilmyPouzivatela, vyberRokComboBox.getValue());
 
         pocetPozretychFilmovChart.getData().clear();
-        pocetPozretychFilmovChart.setTitle("Počet pozretých filmov v jednotlivých mesiacoch");
+        pocetPozretychFilmovChart.setTitle("Počet pozretých filmov\n v jednotlivých mesiacoch");
         yFilmy.setAutoRanging(false);
         yFilmy.setLowerBound(0);
         yFilmy.setTickUnit(1);
@@ -202,7 +208,7 @@ public class StatistikaViewController {
         Map<String, Integer> mapaMinut = statistikaService.vytvorMapuMinut(videneFilmyPouzivatela, vyberRokComboBox.getValue());
 
         pocetPozretychMinutChart.getData().clear();
-        pocetPozretychMinutChart.setTitle("Minúty strávené pozeraním filmov v jednotlivých mesiacoch");
+        pocetPozretychMinutChart.setTitle("Minúty strávené pozeraním filmov\n v jednotlivých mesiacoch");
         yMinuty.setAutoRanging(false);
         yMinuty.setLowerBound(0);
         yMinuty.setTickUnit(1);

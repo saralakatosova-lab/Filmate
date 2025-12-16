@@ -10,6 +10,12 @@ public interface FilmDao {
     List<Film> najdiVsetkyZoZoznamu(Long zoznamId);
     Film najdiPodlaId(Long idFilmu);
     List<Film> najdiVsetkyFilmyUlozeneVZoznamochPouzivatela(Long pouzivatelId);
+
+    List<Film> filtrujPodlaZanerId(Long zanerId);
+    List<Film> filtrujPodlaKrajinaId(Long krajinaId);
+    List<Film> filtrujPodlaRoku(Integer rok);
+
+
     // update
    // void upravFilm(Film film);
     //delete

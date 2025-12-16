@@ -35,8 +35,8 @@ public class MysqlInterpretVoFilmeDao implements InterpretVoFilmeDao{
     }
 
     @Override
-    public InterpretVoFilme najdiPodlaId(Long idInterpretaVoFilme) {
-       return jdbcOperations.query(queryInterpret + " WHERE ivf.id = ?", resultSetExtractor, idInterpretaVoFilme).getFirst();
+    public List<InterpretVoFilme> najdiPodlaId(Long idInterpreta) {
+       return jdbcOperations.query(queryInterpret + " WHERE ivf.interpret_id = ?", resultSetExtractor, idInterpreta);
     }
 
     @Override

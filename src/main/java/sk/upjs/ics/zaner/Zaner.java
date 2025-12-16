@@ -27,4 +27,9 @@ public class Zaner {
 
         return zaner;
     }
+
+    @Override
+    public String toString(){
+        return nazov;
+    }
 }

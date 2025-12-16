@@ -8,7 +8,7 @@ public interface InterpretVoFilmeDao {
     //create
     void vytvorInterpretaVoFilme(Long filmId, List<Interpret> interpreti, Rola rola);
     //read
-    InterpretVoFilme najdiPodlaId(Long idInterpretaVoFilme);
+    List<InterpretVoFilme> najdiPodlaId(Long idInterpreta);
     List<InterpretVoFilme> najdiInterpretovFilmu(Long filmId);
     //update
     //delete

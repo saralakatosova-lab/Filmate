@@ -1,0 +1,47 @@
+.root {
+    -fx-background-color: #E3EDF2;
+    -fx-font-family: "Jost";
+    -fx-text-background-color: #0a0d25;
+}
+
+.list-view {
+    -fx-background-color:  #eef4f7;
+}
+
+.list-view .virtual-flow {
+    -fx-background-color: #eef4f7;
+}
+
+.list-view .virtual-flow {
+    -fx-background-color: #eef4f7;
+}
+
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: #0a0d25;
+}
+
+.list-view .list-cell:filled:hover {
+    -fx-background-color: rgba(78, 125, 150, 0.18);
+}
+
+.list-view .list-cell:filled:selected {
+    -fx-background-color: rgba(78, 125, 150, 0.35);
+    -fx-text-fill: #0a0d25;
+}
+
+.button {
+    -fx-background-color: #E3EDF2;
+    -fx-background-radius: 5;
+    -fx-border-width: 2;
+    -fx-border-color: #4E7D96;
+    -fx-border-radius: 5;
+    -fx-text-background-color: #0a0d25;
+    -fx-text-fill: #0a0d25;
+}
+
+.button:hover {
+    -fx-background-color: #4E7D96;
+    -fx-text-background-color: #E3EDF2;
+    -fx-text-fill: white;
+}

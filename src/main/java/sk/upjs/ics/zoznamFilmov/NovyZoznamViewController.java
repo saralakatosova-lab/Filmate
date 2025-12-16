@@ -13,6 +13,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.film.Film;
 import sk.upjs.ics.film.FilmDao;
 import sk.upjs.ics.film.NovyFilmViewController;
@@ -117,6 +118,8 @@ public class NovyZoznamViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
+
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.setTitle("Pridanie noveho filmu");
 
@@ -133,8 +136,7 @@ public class NovyZoznamViewController {
 
     @FXML
     void ulozitActionButton(ActionEvent event) {
-        if (nazovTextField.getText() == null || nazovTextField.getText().isBlank()
-                || filmy.isEmpty()) {
+        if (nazovTextField.getText() == null || nazovTextField.getText().isBlank()) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Chyba");
             alert.setHeaderText("Nie je možné uložiť!");

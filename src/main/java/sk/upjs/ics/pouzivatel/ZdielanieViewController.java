@@ -25,11 +25,6 @@ public class ZdielanieViewController {
     private Button ulozitButton;
 
     @FXML
-    void pouzivateliaComboBoxAction(ActionEvent event) {
-
-    }
-
-    @FXML
     void ulozitActionButton(ActionEvent event) {
         spravaZoznamovDao.zdielajZoznam(zoznam.getId(), pouzivateliaComboBox.getValue().getId());
         ulozitButton.getScene().getWindow().hide();

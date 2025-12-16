@@ -26,4 +26,9 @@ public class Krajina {
 
         return krajina;
     }
+
+    @Override
+    public String toString(){
+        return krajina;
+    }
 }

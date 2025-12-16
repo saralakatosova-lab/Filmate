@@ -2,6 +2,7 @@ package sk.upjs.ics.pouzivatel;
 
 import org.springframework.jdbc.core.JdbcOperations;
 import org.springframework.jdbc.core.ResultSetExtractor;
+import sk.upjs.ics.exceptions.NotFoundException;
 import sk.upjs.ics.security.Auth;
 
 import java.util.ArrayList;
@@ -51,14 +52,14 @@ public class MySqlPouzivatelDao implements PouzivatelDao {
         return jdbcOperations.queryForObject("SELECT jazyk FROM pouzivatel" + " WHERE id = ?", Integer.class, id);
     }
 
-//    @Override
-//    public Pouzivatel findById(long id) {
-//        var pouzivatel = jdbcOperations.query(selectPouzivatelQuery + " WHERE id = ?", resultSetExtractor, id);
-//        if (pouzivatel == null || pouzivatel.isEmpty()) {
-//            throw new NotFoundException("User with id " + id + " not found.");
-//        }
-//        return pouzivatel.getFirst();
-//    }
+    @Override
+    public Pouzivatel findById(long id) {
+        var pouzivatel = jdbcOperations.query(selectPouzivatelQuery + " WHERE id = ?", resultSetExtractor, id);
+        if (pouzivatel == null || pouzivatel.isEmpty()) {
+            throw new NotFoundException("User with id " + id + " not found.");
+        }
+        return pouzivatel.getFirst();
+    }
 
     @Override
     public List<Pouzivatel> findAll() {

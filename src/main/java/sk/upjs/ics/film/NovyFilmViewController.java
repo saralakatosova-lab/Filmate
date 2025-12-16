@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import lombok.Getter;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.interpret.Interpret;
 import sk.upjs.ics.interpret.InterpretDao;
 import sk.upjs.ics.interpret.InterpretViewController;
@@ -109,6 +110,7 @@ public class NovyFilmViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
 
         stage.initModality(Modality.APPLICATION_MODAL);
 

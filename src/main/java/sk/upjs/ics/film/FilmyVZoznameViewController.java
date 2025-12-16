@@ -15,6 +15,8 @@ import javafx.util.StringConverter;
 import org.kordamp.ikonli.bootstrapicons.BootstrapIcons;
 import org.kordamp.ikonli.javafx.FontIcon;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.StyleLoader;
+import sk.upjs.ics.pouzivatel.PouzivatelDao;
 import sk.upjs.ics.pouzivatel.ZdielanieViewController;
 import sk.upjs.ics.security.Auth;
 import sk.upjs.ics.spravaZoznamov.SpravaZoznamov;
@@ -32,6 +34,7 @@ public class FilmyVZoznameViewController {
     private final SpravaZoznamovDao spravaZoznamovDao = Factory.INSTANCE.getSpravaZoznamovDao();
     private final ZoznamFilmovDao zoznamFilmovDao = Factory.INSTANCE.getZoznamFilmovDao();
     private final FilmDao filmDao = Factory.INSTANCE.getFilmDao();
+    private final PouzivatelDao pouzivatelDao = Factory.INSTANCE.getPouzivatelDao();
 
     @FXML
     private VBox filmyVBox;
@@ -41,6 +44,9 @@ public class FilmyVZoznameViewController {
 
     @FXML
     private Label popisLabel;
+
+    @FXML
+    private Label vlastnikLabel;
 
     @FXML
     private Button spatButton;
@@ -72,6 +78,8 @@ public class FilmyVZoznameViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
+
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.setTitle("Pridanie noveho filmu");
 
@@ -118,6 +126,8 @@ public class FilmyVZoznameViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
+
         stage.initModality(Modality.APPLICATION_MODAL);
 
         stage.setTitle("Zdieľanie zoznamu");
@@ -133,8 +143,19 @@ public class FilmyVZoznameViewController {
         nazovZoznamuLabel.setText(aktualnyZoznamFilmov.getNazov());
         popisLabel.setText(aktualnyZoznamFilmov.getPopis());
         filmyVBox.getChildren().clear();
+        SpravaZoznamov spravaZoznamu = spravaZoznamovDao.najdiZoznamNaSpravu(aktualnyZoznamFilmov.getId(), Auth.INSTANCE.getAktualnyPouzivatel().getId());
+
+        if (!spravaZoznamu.isVlastnik()) {
+            zdielatZoznamButton.setDisable(true);
+            vlastnikLabel.setText("Tento zoznam s tebou zdieľal používateľ " +
+                    pouzivatelDao.findById(spravaZoznamovDao.najdiVlastnikaZoznamu(aktualnyZoznamFilmov.getId())).getUsername() + ".");
+
+        }else{
+            vlastnikLabel.setText("Si vlastníkom tohto zoznamu, môžeš mazať filmy alebo ho zdieľať s ostatnými používateľmi.");
+        }
+
         if(aktualnyZoznamFilmov.getZoznamFilmov() == null || aktualnyZoznamFilmov.getZoznamFilmov().isEmpty()){
-            var label = new Label(" V zozname nie su ulozene ziadne filmy.");
+            var label = new Label(" V zozname nie sú uložené žiadne filmy.");
             filmyVBox.getChildren().add(label);
         } else {
             for (var film : aktualnyZoznamFilmov.getZoznamFilmov()) {
@@ -158,28 +179,27 @@ public class FilmyVZoznameViewController {
                         }
                     }
                 });
+                hbox.getChildren().add(checkBox);
 
-                var vymaz = new Button();
-                vymaz.setGraphic(FontIcon.of(BootstrapIcons.TRASH));
-                vymaz.setOnAction(event -> {Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                    alert.setTitle("Vymazanie");
-                    alert.setHeaderText("Naozaj chcete vymazať?");
+                if (spravaZoznamu.isVlastnik()) {
+                    var vymaz = new Button();
+                    vymaz.setGraphic(FontIcon.of(BootstrapIcons.TRASH));
+                    vymaz.setOnAction(event -> {
+                        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+                        alert.setTitle("Vymazanie");
+                        alert.setHeaderText("Naozaj chcete vymazať?");
 
-                    Optional<ButtonType> result = alert.showAndWait();
+                        Optional<ButtonType> result = alert.showAndWait();
 
-                    if (result.isPresent() && result.get() == ButtonType.OK) {
-                        zoznamFilmovDao.odstranFilmZoZoznamu(aktualnyZoznamFilmov, film);
-                        filmyVBox.getChildren().remove(hbox);
-                    }
-                });
-
-                hbox.getChildren().addAll(checkBox, vymaz);
-                filmyVBox.getChildren().add(hbox);
-
-                SpravaZoznamov spravaZoznamu = spravaZoznamovDao.najdiZoznamNaSpravu(aktualnyZoznamFilmov.getId(), Auth.INSTANCE.getAktualnyPouzivatel().getId());
-                if (!spravaZoznamu.isVlastnik()) {
-                    zdielatZoznamButton.setDisable(true);
+                        if (result.isPresent() && result.get() == ButtonType.OK) {
+                            zoznamFilmovDao.odstranFilmZoZoznamu(aktualnyZoznamFilmov, film);
+                            filmyVBox.getChildren().remove(hbox);
+                        }
+                    });
+                    hbox.getChildren().add(vymaz);
                 }
+
+                filmyVBox.getChildren().add(hbox);
             }
         }
     }
@@ -195,8 +215,8 @@ public class FilmyVZoznameViewController {
 
             var scene = new Scene(pane);
             var stage = new Stage();
+            StyleLoader.apply(scene);
 
-            // this will disable the main window while the "Log in" window is open
             stage.initModality(Modality.APPLICATION_MODAL);
             stage.setTitle("Pridanie videneho filmu");
 

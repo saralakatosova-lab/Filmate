@@ -4,6 +4,7 @@ import org.springframework.jdbc.core.JdbcOperations;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
+import sk.upjs.ics.interpretVoFilme.InterpretVoFilme;
 
 import java.sql.PreparedStatement;
 import java.sql.Statement;
@@ -27,7 +28,8 @@ public class MySqlFilmDao implements FilmDao{
         return filmy;
     };
 
-    private final String selectFilmyQuery = "SELECT f.id, f.nazov, f.rok_vydania, f.dlzka_filmu, z.id z_id, z.nazov z_nazov, k.id k_id, k.krajina k_krajina " +
+    private final String selectFilmyQuery = "SELECT f.id, f.nazov, f.rok_vydania, f.dlzka_filmu, z.id z_id, " +
+            "z.nazov z_nazov, k.id k_id, k.krajina k_krajina " +
             "FROM film f " + "JOIN zaner z ON z.id = f.zaner_id " + "JOIN krajina_povodu k ON k.id = f.krajina_povodu_id ";
 
     @Override
@@ -83,6 +85,20 @@ public class MySqlFilmDao implements FilmDao{
                 " WHERE sz.pouzivatel_id = ?", resultSetExtractor,pouzivatelId);
     }
 
-    //upravFilm
+    @Override
+    public List<Film> filtrujPodlaZanerId(Long zanerId) {
+        return jdbcOperations.query(selectFilmyQuery + " WHERE z.id = ?", resultSetExtractor, zanerId);
+    }
 
+    @Override
+    public List<Film> filtrujPodlaKrajinaId(Long krajinaId) {
+        return jdbcOperations.query(selectFilmyQuery + " WHERE k.id = ?", resultSetExtractor, krajinaId);
+    }
+
+    @Override
+    public List<Film> filtrujPodlaRoku(Integer rok) {
+        return jdbcOperations.query(selectFilmyQuery + " WHERE f.rok_vydania = ?", resultSetExtractor, rok);
+    }
+
+    //upravFilm
 }

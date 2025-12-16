@@ -66,6 +66,12 @@ public class MysqlSpravaZoznamov implements SpravaZoznamovDao{
     }
 
     @Override
+    public Long najdiVlastnikaZoznamu(Long zoznamId) {
+        return jdbcOperations.queryForObject("SELECT pouzivatel_id FROM sprava_zoznamov " +
+                "WHERE zoznam_filmov_id = ? AND vlastnik = 1", Long.class, zoznamId);
+    }
+
+    @Override
     public void zobrazenieZoznamu(int zobrazenie, Long id) {
         jdbcOperations.update("UPDATE sprava_zoznamov" + " SET zobrazene = ?" + " WHERE zoznam_filmov_id = ?", zobrazenie, id);
     }

@@ -28,4 +28,9 @@ public class Interpret {
 
         return interpret;
     }
+
+    @Override
+    public String toString(){
+        return meno+" "+priezvisko;
+    }
 }

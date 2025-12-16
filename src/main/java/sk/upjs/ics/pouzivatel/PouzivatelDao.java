@@ -9,6 +9,6 @@ public interface PouzivatelDao {
     Long vyberNajvacsieId();
     int ziskajTemuPouzivatela(Long id);
     int ziskajJazykPouzivatela(Long id);
-    //Pouzivatel findById(long id);
+    Pouzivatel findById(long id);
     List<Pouzivatel> findAll();
 }

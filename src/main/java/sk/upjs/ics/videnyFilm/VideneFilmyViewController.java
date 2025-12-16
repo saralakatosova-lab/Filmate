@@ -13,6 +13,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.film.FilmyVZoznameViewController;
 import sk.upjs.ics.security.Auth;
 
@@ -55,6 +56,8 @@ public class VideneFilmyViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
+
         databazaFilmovButton.getScene().getWindow().hide();
         stage.setTitle("Filmy");
 
@@ -76,6 +79,7 @@ public class VideneFilmyViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
 
         mojeZoznamyButton.getScene().getWindow().hide();
         stage.setTitle("Moje zoznamy");
@@ -98,6 +102,7 @@ public class VideneFilmyViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
 
         statistikaButton.getScene().getWindow().hide();
         stage.setTitle("Štatistika");
@@ -132,6 +137,8 @@ public class VideneFilmyViewController {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
+
         stage.initModality(Modality.APPLICATION_MODAL);
 
         stage.setTitle("Videny film");

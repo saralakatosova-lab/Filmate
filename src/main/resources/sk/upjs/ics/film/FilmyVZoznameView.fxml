@@ -18,7 +18,7 @@
       </ScrollPane>
    </center>
    <top>
-      <VBox prefHeight="90.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="90.0" prefWidth="600.0" BorderPane.alignment="CENTER" >
          <children>
             <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="600.0">
                <children>
@@ -42,6 +42,11 @@
             <Label fx:id="popisLabel" text="Popis">
                <VBox.margin>
                   <Insets left="10.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <Label fx:id="vlastnikLabel" text="Popis">
+               <VBox.margin>
+                  <Insets left="10.0" top="10.0" bottom="10.0"/>
                </VBox.margin>
             </Label>
          </children>

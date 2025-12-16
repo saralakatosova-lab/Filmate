@@ -70,6 +70,7 @@ public class Controller {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
         databazaFilmovButton.getScene().getWindow().hide();
         stage.setTitle("Filmy");
 
@@ -92,6 +93,7 @@ public class Controller {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
         statistikaButton.getScene().getWindow().hide();
         stage.setTitle("Štatistika");
 
@@ -114,6 +116,7 @@ public class Controller {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
         videneFilmyButton.getScene().getWindow().hide();
         stage.setTitle("Videné filmy");
 
@@ -137,6 +140,7 @@ public class Controller {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
         stage.initModality(Modality.APPLICATION_MODAL);
 
         stage.setTitle("Výber ďalšieho zoznamu");
@@ -163,6 +167,7 @@ public class Controller {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
         stage.initModality(Modality.APPLICATION_MODAL);
 
 
@@ -203,6 +208,7 @@ public class Controller {
 
         var scene = new Scene(pane);
         var stage = new Stage();
+        StyleLoader.apply(scene);
         stage.initModality(Modality.APPLICATION_MODAL);
 
         stage.setTitle("Zoznam Filmov");
@@ -233,7 +239,7 @@ public class Controller {
 
         var scene = new Scene(pane);
         var stage = new Stage();
-        //nacitajTemu(scene);
+        StyleLoader.apply(scene);
 
         // this will disable the main window while the "Log in" window is open
         stage.initModality(Modality.APPLICATION_MODAL);
@@ -271,24 +277,4 @@ public class Controller {
         nacitajZoznamy();
         mojeZoznamyButton.setDisable(true);
     }
-
-//    private void nacitajTemu(Scene scena){
-//        scena.getStylesheets().clear();
-//        if (Auth.INSTANCE.getAktualnyPouzivatel().getTema() == 0){
-//            scena.getStylesheets().add("css");
-//        }else{
-//            scena.getStylesheets().add("css");
-//        }
-//    }
-//
-//    private void nacitajJazyk(Scene scena){
-//        scena.getStylesheets().clear();
-//        if (Auth.INSTANCE.getAktualnyPouzivatel().getJazyk() == 0){
-//            scena.getStylesheets().add(".css");
-//        }else{
-//            scena.getStylesheets().add(".css");
-//        }
-//    }
-
-
 }
