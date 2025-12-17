@@ -402,6 +402,19 @@ public class NovyFilmViewController {
             alert.show();
             return;
         }
+
+        if (nazovFilmuTextField.getText() == null || nazovFilmuTextField.getText().isBlank()
+                || rokVydaniaTextField.getText() == null || rokVydaniaTextField.getText().isBlank()
+                || dlzkaFilmuTextView.getText() == null || dlzkaFilmuTextView.getText().isBlank()
+                || krajinaComboBox.getItems() == null || zanerComboBox.getItems() == null) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Nie je možné uložiť!");
+            alert.setContentText("Vyplň všetky povinne polia.");
+            alert.show();
+            return;
+        }
+
         var filmik = new Film();
         filmik.setNazov(nazovFilmuTextField.getText());
         filmik.setRokVydania(Integer.parseInt(rokVydaniaTextField.getText()));

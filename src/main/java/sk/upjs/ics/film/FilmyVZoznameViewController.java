@@ -95,15 +95,27 @@ public class FilmyVZoznameViewController {
     }
     @FXML
     void PotvrditPridanieActionButton(ActionEvent event) {
+        if (filmDao.najdiVsetkyZoZoznamu(model.getZf().getId()).contains(model.getPridanyFilm())){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Nie je možné uložiť!");
+            alert.setContentText("Vybraný film sa už nachádza v tomto zozname.");
+            alert.show();
+            filmComboBox.getSelectionModel().clearSelection();
+            potvrdeniePridaniaFilmuButton.setDisable(true);
+            return;
+        }
         zoznamFilmovDao.pridajFilmDoZoznamu(model.getZf(), model.getPridanyFilm());
         model.setPridanyFilm(null);
         filmComboBox.getSelectionModel().clearSelection();
+        potvrdeniePridaniaFilmuButton.setDisable(true);
         nacitaj(model.getZf());
     }
 
     @FXML
     void onFilmComboBox(ActionEvent event){
         model.setPridanyFilm(filmComboBox.getValue());
+        potvrdeniePridaniaFilmuButton.setDisable(false);
     }
 
     @FXML
@@ -142,6 +154,7 @@ public class FilmyVZoznameViewController {
     public void nacitaj(ZoznamFilmov aktualnyZoznamFilmov) {
         this.model.nacitaj(aktualnyZoznamFilmov);
 
+        potvrdeniePridaniaFilmuButton.setDisable(true);
         nazovZoznamuLabel.setText(aktualnyZoznamFilmov.getNazov());
         popisLabel.setText(aktualnyZoznamFilmov.getPopis());
         filmyVBox.getChildren().clear();

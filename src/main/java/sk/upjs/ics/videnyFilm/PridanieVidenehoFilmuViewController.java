@@ -2,14 +2,15 @@ package sk.upjs.ics.videnyFilm;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.kordamp.ikonli.bootstrapicons.BootstrapIcons;
+import org.kordamp.ikonli.javafx.FontIcon;
 import sk.upjs.ics.Factory;
 import sk.upjs.ics.film.Film;
+
+import java.time.LocalDate;
 
 
 public class PridanieVidenehoFilmuViewController {
@@ -49,6 +50,24 @@ public class PridanieVidenehoFilmuViewController {
 
     @FXML
     void ulozitActionButton(ActionEvent event) {
+        if (datumPozretiaDatePicker.getValue() == null){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Nie je možné uložiť!");
+            alert.setContentText("Vyplň všetky povinne polia.");
+            alert.show();
+            return;
+        }
+
+        if(datumPozretiaDatePicker.getValue().isAfter(LocalDate.now())){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Dátum pozretia filmu je nesprávny!");
+            alert.setContentText("Nemôžeš uložiť videný film do budúcnosti :D");
+            alert.show();
+            return;
+        }
+
         VidenyFilm vf = new VidenyFilm();
 
         vf.setFilm(film);

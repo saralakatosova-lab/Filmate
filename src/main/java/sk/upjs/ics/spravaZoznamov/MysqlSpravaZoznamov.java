@@ -62,7 +62,11 @@ public class MysqlSpravaZoznamov implements SpravaZoznamovDao{
 
     @Override
     public SpravaZoznamov najdiZoznamNaSpravu(Long zoznamId, Long pouzivatelId) {
-        return jdbcOperations.query(selectZoznamyQuery + " WHERE zoznam_filmov_id = ? and pouzivatel_id = ?", resultSetExtractor, zoznamId, pouzivatelId).getFirst();
+        List<SpravaZoznamov> spravaZoznamovList = jdbcOperations.query(selectZoznamyQuery + " WHERE zoznam_filmov_id = ? and pouzivatel_id = ?", resultSetExtractor, zoznamId, pouzivatelId);
+        if(spravaZoznamovList.isEmpty()){
+            return null;
+        }
+        return spravaZoznamovList.getFirst();
     }
 
     @Override
