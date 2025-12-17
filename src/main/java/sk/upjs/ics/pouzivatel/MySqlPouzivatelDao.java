@@ -31,25 +31,13 @@ public class MySqlPouzivatelDao implements PouzivatelDao {
                 "INSERT INTO pouzivatel(id, username, heslo) VALUES (?, ?, ?)",
                 id,
                 username,
-                heslo,
-                0,
-                0
+                heslo
         );
     }
 
     @Override
     public Long vyberNajvacsieId() {
         return jdbcOperations.queryForObject("SELECT MAX(id) FROM pouzivatel WHERE id > 0", Long.class);
-    }
-
-    @Override
-    public int ziskajTemuPouzivatela(Long id) {
-        return jdbcOperations.queryForObject("SELECT motiv FROM pouzivatel" + " WHERE id = ?", Integer.class, id);
-    }
-
-    @Override
-    public int ziskajJazykPouzivatela(Long id) {
-        return jdbcOperations.queryForObject("SELECT jazyk FROM pouzivatel" + " WHERE id = ?", Integer.class, id);
     }
 
     @Override

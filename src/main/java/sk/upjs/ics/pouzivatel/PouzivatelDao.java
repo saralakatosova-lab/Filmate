@@ -7,8 +7,6 @@ public interface PouzivatelDao {
     void vytvorPouzivatela(Long id, String username, String heslo);
     //READ
     Long vyberNajvacsieId();
-    int ziskajTemuPouzivatela(Long id);
-    int ziskajJazykPouzivatela(Long id);
     Pouzivatel findById(long id);
     List<Pouzivatel> findAll();
 }
