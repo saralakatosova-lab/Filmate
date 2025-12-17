@@ -15,7 +15,6 @@ public class InfoOFilmeController {
 
     private final InterpretVoFilmeDao interpretVoFilmeDao = Factory.INSTANCE.getInterpretVoFilmeDao();
 
-
     @FXML
     private TextField dlzkaFilmuTextView;
 
@@ -57,7 +56,7 @@ public class InfoOFilmeController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getPriezvisko() + " "+ item.getMeno());
+                    setText(item.getMeno() + " "+ item.getPriezvisko());
                 }
             }
         });
@@ -70,7 +69,7 @@ public class InfoOFilmeController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getPriezvisko() + " "+ item.getMeno());
+                    setText(item.getMeno() + " "+ item.getPriezvisko());
                 }
             }
         });
@@ -83,7 +82,7 @@ public class InfoOFilmeController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getPriezvisko() + " "+ item.getMeno());
+                    setText(item.getMeno() + " "+ item.getPriezvisko());
                 }
             }
         });

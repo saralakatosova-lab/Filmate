@@ -47,7 +47,7 @@ public class StyleLoader {
      * 1 = light, 0 = dark
      */
     private static Theme detectWindowsTheme() {
-        String cmd = "reg query \"HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v AppsUseLightTheme";
+        String cmd = "reg query \"HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v SystemUseLightTheme";
         String out = execAndRead(cmd);
 
         if (out != null && out.contains("AppsUseLightTheme")) {

@@ -140,6 +140,8 @@ public class FilmViewController {
         var scene = new Scene(pane);
         var stage = new Stage();
         StyleLoader.apply(scene);
+        stage.setResizable(false);
+
 
         stage.initModality(Modality.APPLICATION_MODAL);
         stage.setTitle("Pridanie noveho filmu");

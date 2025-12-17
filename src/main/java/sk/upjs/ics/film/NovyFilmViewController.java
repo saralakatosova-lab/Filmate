@@ -111,6 +111,7 @@ public class NovyFilmViewController {
         var scene = new Scene(pane);
         var stage = new Stage();
         StyleLoader.apply(scene);
+        stage.setResizable(false);
 
         stage.initModality(Modality.APPLICATION_MODAL);
 
@@ -235,13 +236,13 @@ public class NovyFilmViewController {
                 if (interpret == null) {
                     return "";
                 }
-                return interpret.getPriezvisko() + " " + interpret.getMeno();
+                return interpret.getMeno() + " " + interpret.getPriezvisko();
             }
 
             @Override
             public Interpret fromString(String s) {
                 for (Interpret ivf : herciComboBox.getItems()) {
-                    if ((ivf.getPriezvisko() + " " + ivf.getMeno()).equals(s)) {
+                    if ((ivf.getMeno() + " " + ivf.getPriezvisko()).equals(s)) {
                         return ivf;
                     }
                 }
@@ -256,13 +257,13 @@ public class NovyFilmViewController {
                     return "";
                 }
 
-                return interpret.getPriezvisko() + " " + interpret.getMeno();
+                return interpret.getMeno() + " " + interpret.getPriezvisko();
             }
 
             @Override
             public Interpret fromString(String s) {
                 for (Interpret ivf : hudbaComboBox.getItems()) {
-                    if ((ivf.getPriezvisko() + " " + ivf.getMeno()).equals(s)) {
+                    if ((ivf.getMeno() + " " + ivf.getPriezvisko()).equals(s)) {
                         return ivf;
                     }
                 }
@@ -277,13 +278,13 @@ public class NovyFilmViewController {
                     return "";
                 }
 
-                return interpret.getPriezvisko() + " " + interpret.getMeno();
+                return interpret.getMeno() + " " + interpret.getPriezvisko();
             }
 
             @Override
             public Interpret fromString(String s) {
                 for (Interpret ivf : reziserComboBox.getItems()) {
-                    if ((ivf.getPriezvisko() + " " + ivf.getMeno()).equals(s)) {
+                    if ((ivf.getMeno() + " " + ivf.getPriezvisko()).equals(s)) {
                         return ivf;
                     }
                 }

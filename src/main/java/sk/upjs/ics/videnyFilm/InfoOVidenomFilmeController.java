@@ -75,7 +75,7 @@ public class InfoOVidenomFilmeController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getPriezvisko() + " "+ item.getMeno());
+                    setText(item.getMeno() + " "+ item.getPriezvisko());
                 }
             }
         });
@@ -88,7 +88,7 @@ public class InfoOVidenomFilmeController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getPriezvisko() + " "+ item.getMeno());
+                    setText(item.getMeno() + " "+ item.getPriezvisko());
                 }
             }
         });
@@ -101,7 +101,7 @@ public class InfoOVidenomFilmeController {
                     setText(null);
                     setGraphic(null);
                 } else {
-                    setText(item.getPriezvisko() + " "+ item.getMeno());
+                    setText(item.getMeno() + " "+ item.getPriezvisko());
                 }
             }
         });

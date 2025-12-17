@@ -141,6 +141,8 @@ public class Controller {
         var scene = new Scene(pane);
         var stage = new Stage();
         StyleLoader.apply(scene);
+        stage.setResizable(false);
+
         stage.initModality(Modality.APPLICATION_MODAL);
 
         stage.setTitle("Výber ďalšieho zoznamu");
@@ -168,6 +170,8 @@ public class Controller {
         var scene = new Scene(pane);
         var stage = new Stage();
         StyleLoader.apply(scene);
+        stage.setResizable(false);
+
         stage.initModality(Modality.APPLICATION_MODAL);
 
 
@@ -240,6 +244,8 @@ public class Controller {
         var scene = new Scene(pane);
         var stage = new Stage();
         StyleLoader.apply(scene);
+        stage.setResizable(false);
+
 
         // this will disable the main window while the "Log in" window is open
         stage.initModality(Modality.APPLICATION_MODAL);

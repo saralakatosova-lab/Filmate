@@ -13,6 +13,7 @@ public class Main extends Application {
         Parent rootPane = loader.load();
 
         var scene = new Scene(rootPane);
+        StyleLoader.apply(scene);
         stage.setTitle("Moje zoznamy");
         stage.setScene(scene);
         stage.show();
