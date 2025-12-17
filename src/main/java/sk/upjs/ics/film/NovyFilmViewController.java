@@ -14,6 +14,7 @@ import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import lombok.Getter;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.LanguageLoader;
 import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.interpret.Interpret;
 import sk.upjs.ics.interpret.InterpretDao;
@@ -97,7 +98,7 @@ public class NovyFilmViewController {
 
 
     private Interpret otvorOknoInterpret(){
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/InterpretView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/InterpretView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {

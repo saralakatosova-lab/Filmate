@@ -15,6 +15,7 @@ import javafx.util.StringConverter;
 import org.kordamp.ikonli.bootstrapicons.BootstrapIcons;
 import org.kordamp.ikonli.javafx.FontIcon;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.LanguageLoader;
 import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.pouzivatel.PouzivatelDao;
 import sk.upjs.ics.pouzivatel.ZdielanieViewController;
@@ -66,7 +67,7 @@ public class FilmyVZoznameViewController {
 
     @FXML
     void PridatNovyFilmActionButton(ActionEvent event) {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/NovyFilmView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/NovyFilmView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -126,7 +127,7 @@ public class FilmyVZoznameViewController {
     @FXML
     void zdielatZoznamActionButton(ActionEvent event) {
         //otvori okno ZdielanieView toto okno zablokuje
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/pouzivatel/ZdielanieView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/pouzivatel/ZdielanieView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -221,7 +222,7 @@ public class FilmyVZoznameViewController {
 
     public boolean pridajFilmAkoVideny(Film film){
         try {
-            var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/PridanieVidenehoFilmuView.fxml"));
+            var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/PridanieVidenehoFilmuView.fxml"), LanguageLoader.getBundle());
 
             Parent pane = loader.load();
 

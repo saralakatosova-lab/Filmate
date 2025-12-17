@@ -9,7 +9,7 @@ import javafx.stage.Stage;
 public class Main extends Application {
     @Override
     public void start(Stage stage) throws Exception {
-        var loader = new FXMLLoader(getClass().getResource("View.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("View.fxml"), LanguageLoader.getBundle());
         Parent rootPane = loader.load();
 
         var scene = new Scene(rootPane);

@@ -42,10 +42,8 @@ public class StyleLoader {
         return Theme.LIGHT;
     }
 
-    /**
-     * Windows 10/11: HKCU\...\Personalize\AppsUseLightTheme
-     * 1 = light, 0 = dark
-     */
+     // https://blog.syselement.com/home/operating-systems/windows/winstuff
+     // 1 = light, 0 = dark
     private static Theme detectWindowsTheme() {
         String cmd = "reg query \"HKEY_CURRENT_USER\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" /v SystemUseLightTheme";
         String out = execAndRead(cmd);
@@ -58,10 +56,7 @@ public class StyleLoader {
         return Theme.LIGHT;
     }
 
-    /**
-     * macOS: defaults read -g AppleInterfaceStyle
-     * "Dark" => dark, inak light (príkaz môže skončiť chybou v light mode)
-     */
+    // https://harmoniccode.blogspot.com/2021/02/poor-mans-dark-mode-detection.html
     private static Theme detectMacTheme() {
         String out = execAndRead(new String[]{"defaults", "read", "-g", "AppleInterfaceStyle"});
         if (out != null && out.toLowerCase(Locale.ROOT).contains("dark")) {

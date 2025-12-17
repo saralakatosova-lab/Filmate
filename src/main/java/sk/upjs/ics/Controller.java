@@ -59,7 +59,7 @@ public class Controller {
     @FXML
     void databazaFilmovActionButton(ActionEvent event) {
         // spusti okno FilmyView
-        var loader = new FXMLLoader(getClass().getResource("film/FilmyView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("film/FilmyView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -82,7 +82,7 @@ public class Controller {
     @FXML
     void statistikaActionButton(ActionEvent event) {
         //spusti okno statistikaView
-        var loader = new FXMLLoader(getClass().getResource("film/StatistikaView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("film/StatistikaView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -105,7 +105,7 @@ public class Controller {
     @FXML
     void videneFilmyActionButton(ActionEvent event) {
         // spusti okno videneFilmyView
-        var loader = new FXMLLoader(getClass().getResource("videnyFilm/VideneFilmyView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("videnyFilm/VideneFilmyView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -129,7 +129,7 @@ public class Controller {
     void pridatZoznamActionButton(ActionEvent event) {
         // nacita okno vyberZoznamuView
         // po navrate spat aktualizuje nacitane zoznamy
-        var loader = new FXMLLoader(getClass().getResource("zoznamFilmov/VyberZoznamuView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("zoznamFilmov/VyberZoznamuView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -158,7 +158,7 @@ public class Controller {
     void vytvoritZoznamActionButton(ActionEvent event) {
         // nacita okno vytvorit zoznam
         // po navrate spat aktualizuje nacitane zoznamy
-        var loader = new FXMLLoader(getClass().getResource("zoznamFilmov/NovyZoznamView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("zoznamFilmov/NovyZoznamView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -197,7 +197,7 @@ public class Controller {
 
     private void nacitajFilmyVZozname(ZoznamFilmov aktualnyZoznamFilmov){
         // nacita okno filmyVZoznameView
-        var loader = new FXMLLoader(getClass().getResource("film/FilmyVZoznameView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("film/FilmyVZoznameView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -232,7 +232,7 @@ public class Controller {
     }
 
     private void openLoginDialog() {
-        var loader = new FXMLLoader(getClass().getResource("security/LoginView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("security/LoginView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {

@@ -15,6 +15,7 @@ import javafx.stage.Stage;
 import sk.upjs.ics.Factory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.control.ComboBox;
+import sk.upjs.ics.LanguageLoader;
 import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.interpret.Interpret;
 import sk.upjs.ics.interpret.InterpretDao;
@@ -127,7 +128,7 @@ public class FilmViewController {
 
     @FXML
     void novyFilmButtonAction(ActionEvent event){
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/NovyFilmView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/NovyFilmView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -158,7 +159,7 @@ public class FilmViewController {
     @FXML
     void mojeZoznamyActionButton(ActionEvent event) {
         // otvori okno moje zoznamy
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/View.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/View.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -182,7 +183,7 @@ public class FilmViewController {
     @FXML
     void statistikaActionButton(ActionEvent event) {
         //spusti okno statistikaView
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/StatistikaView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/StatistikaView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -206,7 +207,7 @@ public class FilmViewController {
     @FXML
     void videneFilmyActionButton(ActionEvent event) {
         // spusti okno videneFilmyView
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/VideneFilmyView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/VideneFilmyView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -241,7 +242,7 @@ public class FilmViewController {
 
     private void nacitajFilm(Film film){
         // nacita okno filmyVZoznameView
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/infoOFilmeView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/infoOFilmeView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
