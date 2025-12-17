@@ -192,6 +192,7 @@ public class StatistikaViewController {
         yFilmy.setLowerBound(0);
         yFilmy.setTickUnit(1);
         yFilmy.setMinorTickVisible(false);
+        pocetPozretychFilmovChart.setLegendVisible(false);
 
         XYChart.Series<String, Number> series1 = new XYChart.Series();
         series1.setName("Rok " + vyberRokComboBox.getValue());
@@ -213,6 +214,7 @@ public class StatistikaViewController {
         yMinuty.setLowerBound(0);
         yMinuty.setTickUnit(1);
         yMinuty.setMinorTickVisible(false);
+        pocetPozretychMinutChart.setLegendVisible(false);
 
         XYChart.Series<String, Number> series1 = new XYChart.Series();
         series1.setName("Rok " + vyberRokComboBox.getValue());
@@ -274,6 +276,7 @@ public class StatistikaViewController {
 
         if (videneFilmyPouzivatela.isEmpty()) {
             Label hlaska = new Label("Zatial nemas pozrete filmy. Pozri si nieco a uvidis aj statistiku :D");
+            statistikaVBox.getChildren().clear();
             statistikaVBox.getChildren().add(hlaska);
             vyberRokComboBox.setVisible(false);
             dodatok.setVisible(false);

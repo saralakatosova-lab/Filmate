@@ -2,6 +2,7 @@ package sk.upjs.ics.pouzivatel;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.util.StringConverter;
@@ -26,6 +27,22 @@ public class ZdielanieViewController {
 
     @FXML
     void ulozitActionButton(ActionEvent event) {
+        if(pouzivateliaComboBox.getValue()== null){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Nie je možné uložiť!");
+            alert.setContentText("Pred uložením vyber používateľa, ktorému chceš zoznam zdieľať.");
+            alert.show();
+            return;
+        }
+        if(spravaZoznamovDao.najdiZoznamNaSpravu(zoznam.getId(), pouzivateliaComboBox.getValue().getId()) != null){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Nie je možné uložiť!");
+            alert.setContentText("S vybraným používateľom je zoznam už zdieľaný.");
+            alert.show();
+            return;
+        }
         spravaZoznamovDao.zdielajZoznam(zoznam.getId(), pouzivateliaComboBox.getValue().getId());
         ulozitButton.getScene().getWindow().hide();
     }

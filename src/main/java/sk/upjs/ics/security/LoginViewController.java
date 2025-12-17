@@ -95,7 +95,6 @@ public class LoginViewController {
             } catch (AuthenticationException e) {
                 nespravneHesloLabel.setText(e.getMessage());
                 hesloPasswordField.setText("");
-
                 return;
             }
 

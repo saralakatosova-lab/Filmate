@@ -14,7 +14,7 @@
    <children>
       <HBox prefHeight="25.0" prefWidth="430.0" spacing="20.0">
          <children>
-            <Label text="Dátum pozretia" />
+            <Label text="Dátum pozretia *" />
             <DatePicker fx:id="datumPozretiaDatePicker" />
          </children>
       </HBox>
