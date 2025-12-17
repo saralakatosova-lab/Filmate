@@ -13,7 +13,7 @@
    <center>
       <ScrollPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <content>
-            <VBox fx:id="filmyVBox" prefHeight="318.0" prefWidth="597.0" />
+            <VBox id="vbox" fx:id="filmyVBox" prefHeight="318.0" prefWidth="597.0" />
          </content>
       </ScrollPane>
    </center>

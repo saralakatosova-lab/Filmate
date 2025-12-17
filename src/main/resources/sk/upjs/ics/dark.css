@@ -39,3 +39,61 @@
     -fx-background-color: #4E7D96;
     -fx-text-fill: #ffffff;
 }
+
+#vbox {
+    -fx-background-color: #16263a;
+}
+
+.ikonli-font-icon {
+    -fx-icon-color: #e6edf3;
+}
+
+.text-field {
+    -fx-background-color: #16263a;
+    -fx-text-fill: #e6edf3;
+}
+
+.text-area .content {
+    -fx-background-color: #16263a;
+}
+
+.text-area {
+    -fx-text-fill: #e6edf3;
+}
+
+.combo-box {
+    -fx-background-color: #16263a;
+    -fx-text-fill: #e6edf3;
+}
+
+.combo-box > .list-cell {
+    -fx-text-fill: #e6edf3;
+}
+
+.check-box .box {
+    -fx-background-color: #16263a;
+    -fx-border-color: #4E7D96;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #1b2e46;
+    -fx-border-color: #4E7D96;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #e6edf3;
+}
+
+.check-box:hover .box {
+    -fx-background-color: #4E7D96;
+}
+
+.chart-pie-label {
+    -fx-fill: #e6edf3;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: #e6edf3;
+}

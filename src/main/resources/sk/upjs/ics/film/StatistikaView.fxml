@@ -60,7 +60,7 @@
    <center>
       <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <content>
-              <VBox fx:id="statistikaVBox" alignment="CENTER" spacing="20">
+              <VBox id="vbox" fx:id="statistikaVBox" alignment="CENTER" spacing="20">
                <children>
                   <Label text="Celková štatistika za rok" />
                   <HBox alignment="CENTER" prefHeight="25.0" prefWidth="200.0" spacing="20.0">
@@ -90,9 +90,9 @@
                         </BarChart>
                      </children>
                   </HBox>
-                  <PieChart fx:id="zanreChart" />
-                  <PieChart fx:id="krajinyChart" />
-                  <PieChart fx:id="filmyChart" />
+                  <PieChart id="pie-chart" fx:id="zanreChart" />
+                  <PieChart id="pie-chart" fx:id="krajinyChart" />
+                  <PieChart id="pie-chart" fx:id="filmyChart" />
                </children></VBox>
          </content>
       </ScrollPane>
