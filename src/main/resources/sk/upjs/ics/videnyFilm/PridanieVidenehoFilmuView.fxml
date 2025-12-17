@@ -21,11 +21,11 @@
       <HBox prefHeight="25.0" prefWidth="430.0" spacing="20.0">
          <children>
             <Label text="Hodnotenie" />
-            <CheckBox fx:id="Hodnotenie1" mnemonicParsing="false" />
-            <CheckBox fx:id="Hodnotenie2" mnemonicParsing="false" />
-            <CheckBox fx:id="Hodnotenie3" mnemonicParsing="false" />
-            <CheckBox fx:id="Hodnotenie4" mnemonicParsing="false" />
-            <CheckBox fx:id="Hodnotenie5" mnemonicParsing="false" />
+            <CheckBox id="hviezdicka" fx:id="Hodnotenie1" mnemonicParsing="false" />
+            <CheckBox id="hviezdicka" fx:id="Hodnotenie2" mnemonicParsing="false" />
+            <CheckBox id="hviezdicka" fx:id="Hodnotenie3" mnemonicParsing="false" />
+            <CheckBox id="hviezdicka" fx:id="Hodnotenie4" mnemonicParsing="false" />
+            <CheckBox id="hviezdicka" fx:id="Hodnotenie5" mnemonicParsing="false" />
          </children>
       </HBox>
       <Label text="Poznámky" />

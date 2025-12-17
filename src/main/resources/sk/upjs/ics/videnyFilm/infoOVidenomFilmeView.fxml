@@ -85,11 +85,11 @@
             <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="325.0" spacing="20.0">
                <children>
                   <Label text="Hodnotenie" />
-                  <CheckBox fx:id="Hodnotenie1" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
-                  <CheckBox fx:id="Hodnotenie2" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
-                  <CheckBox fx:id="Hodnotenie3" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
-                  <CheckBox fx:id="Hodnotenie4" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
-                  <CheckBox fx:id="Hodnotenie5" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
+                  <CheckBox id="hviezdicka" fx:id="Hodnotenie1" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
+                  <CheckBox id="hviezdicka" fx:id="Hodnotenie2" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
+                  <CheckBox id="hviezdicka" fx:id="Hodnotenie3" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
+                  <CheckBox id="hviezdicka" fx:id="Hodnotenie4" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
+                  <CheckBox id="hviezdicka" fx:id="Hodnotenie5" mnemonicParsing="false" mouseTransparent="true" focusTraversable="false" />
                </children>
             </HBox>
 

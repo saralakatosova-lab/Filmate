@@ -70,6 +70,14 @@
     -fx-text-fill: #e6edf3;
 }
 
+.combo-box .arrow {
+    -fx-background-color: #e6edf3;
+}
+
+.combo-box:hover {
+    -fx-background-color: #1b2e46;   /* jemne svetlejšie */
+}
+
 .check-box .box {
     -fx-background-color: #16263a;
     -fx-border-color: #4E7D96;
@@ -96,4 +104,16 @@
 
 .chart-pie-label-line {
     -fx-stroke: #e6edf3;
+}
+
+#hviezdicka:selected .box {
+    -fx-background-image: url("star-filled.png");
+}
+
+#hviezdicka .mark {
+    -fx-background-color: transparent;
+}
+
+#hviezdicka:hover .box {
+    -fx-background-image: url("star-hover.png");
 }
