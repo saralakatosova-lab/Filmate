@@ -394,7 +394,7 @@ public class NovyFilmViewController {
         if (nazovFilmuTextField.getText() == null || nazovFilmuTextField.getText().isBlank()
                 || rokVydaniaTextField.getText() == null || rokVydaniaTextField.getText().isBlank()
                 || dlzkaFilmuTextView.getText() == null || dlzkaFilmuTextView.getText().isBlank()
-                || krajinaComboBox.getItems() == null || zanerComboBox.getItems() == null) {
+                || krajinaComboBox.getValue() == null || zanerComboBox.getValue() == null) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Chyba");
             alert.setHeaderText("Nie je možné uložiť!");
@@ -403,17 +403,39 @@ public class NovyFilmViewController {
             return;
         }
 
-        if (nazovFilmuTextField.getText() == null || nazovFilmuTextField.getText().isBlank()
-                || rokVydaniaTextField.getText() == null || rokVydaniaTextField.getText().isBlank()
-                || dlzkaFilmuTextView.getText() == null || dlzkaFilmuTextView.getText().isBlank()
-                || krajinaComboBox.getItems() == null || zanerComboBox.getItems() == null) {
+        try {
+            int value = Integer.parseInt(rokVydaniaTextField.getText());
+        } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Chyba");
             alert.setHeaderText("Nie je možné uložiť!");
-            alert.setContentText("Vyplň všetky povinne polia.");
+            alert.setContentText("Rok vydania nie je číslo.");
             alert.show();
             return;
         }
+
+        try {
+            String[] cas = dlzkaFilmuTextView.getText().split(":");
+            if (cas.length != 2) {
+                throw new IllegalArgumentException();
+            }
+
+            int hodiny = Integer.parseInt(cas[0]);
+            int minuty = Integer.parseInt(cas[1]);
+
+            if (hodiny < 0 || minuty < 0 || minuty > 59) {
+                throw new IllegalArgumentException();
+            }
+
+        } catch (IllegalArgumentException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Nie je možné uložiť!");
+            alert.setContentText("Datum nemá vhodný formát.");
+            alert.show();
+            return;
+        }
+
 
         var filmik = new Film();
         filmik.setNazov(nazovFilmuTextField.getText());
