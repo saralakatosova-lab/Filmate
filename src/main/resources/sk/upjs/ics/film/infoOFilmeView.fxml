@@ -16,62 +16,62 @@
 
                 <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
                     <children>
-                        <Label text="Názov filmu" />
+                        <Label text="%movie.info.movieTitle" />
                         <TextField fx:id="nazovFilmuTextField" focusTraversable="false" editable="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="290.0" />
                     </children>
                 </HBox>
 
                 <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
                     <children>
-                        <Label text="Rok vydania" />
+                        <Label text="%movie.info.releaseYear" />
                         <TextField fx:id="rokVydaniaTextField" focusTraversable="false" editable="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="290.0" />
                     </children>
                 </HBox>
 
                 <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
                     <children>
-                        <Label text="Dĺžka filmu (hh:mm)" />
+                        <Label text="%movie.info.duration" />
                         <TextField fx:id="dlzkaFilmuTextView" focusTraversable="false" editable="false" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="290.0" />
                     </children>
                 </HBox>
 
                 <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="24.0" prefWidth="420.0" spacing="20.0">
                     <children>
-                        <Label text="Žáner" />
-                  <TextField fx:id="zanerTextField" focusTraversable="false" editable="false" prefHeight="25.0" prefWidth="290.0" />
+                        <Label text="%movie.info.genre" />
+                        <TextField fx:id="zanerTextField" focusTraversable="false" editable="false" prefHeight="25.0" prefWidth="290.0" />
                     </children>
                 </HBox>
 
                 <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
                     <children>
-                        <Label text="Režisér" />
-                  <ListView fx:id="reziserListView" focusTraversable="false" prefHeight="30.0" prefWidth="290.0" />
+                        <Label text="%movie.info.director" />
+                        <ListView fx:id="reziserListView" focusTraversable="false" prefHeight="30.0" prefWidth="290.0" />
                     </children>
                 </HBox>
-            <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="420.0" spacing="20.0">
-               <children>
-                  <Label text="Herci" />
-                  <ListView fx:id="herciListView" focusTraversable="false" prefHeight="30.0" prefWidth="290.0" />
-               </children>
-            </HBox>
+                <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="50.0" prefWidth="420.0" spacing="20.0">
+                    <children>
+                        <Label text="%movie.info.actors" />
+                        <ListView fx:id="herciListView" focusTraversable="false" prefHeight="30.0" prefWidth="290.0" />
+                    </children>
+                </HBox>
 
                 <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" prefWidth="420.0" spacing="20.0">
                     <children>
-                        <Label text="Hudba" />
-                  <ListView fx:id="hudbaListView" focusTraversable="false" prefHeight="46.0" prefWidth="290.0" />
+                        <Label text="%movie.info.music" />
+                        <ListView fx:id="hudbaListView" focusTraversable="false" prefHeight="46.0" prefWidth="290.0" />
                     </children>
                 </HBox>
 
-                      <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
+                <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="25.0" prefWidth="420.0" spacing="20.0">
                     <children>
-                        <Label text="Krajina" />
-                  <TextField fx:id="krajinaTextField" focusTraversable="false" editable="false" prefHeight="53.0" prefWidth="289.0" />
+                        <Label text="%movie.info.country" />
+                        <TextField fx:id="krajinaTextField" focusTraversable="false" editable="false" prefHeight="53.0" prefWidth="289.0" />
                     </children>
                 </HBox>
 
                 <HBox alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="33.0" prefWidth="420.0" spacing="20.0">
                     <children>
-                        <Button fx:id="ukoncitButton" mnemonicParsing="false" onAction="#ukoncitActionButton" text="Ukončiť" />
+                        <Button fx:id="ukoncitButton" mnemonicParsing="false" onAction="#ukoncitActionButton" text="%button.close" />
                     </children>
                 </HBox>
 

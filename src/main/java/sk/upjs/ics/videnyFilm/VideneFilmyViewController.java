@@ -13,6 +13,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.LanguageLoader;
 import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.film.FilmyVZoznameViewController;
 import sk.upjs.ics.security.Auth;
@@ -45,7 +46,7 @@ public class VideneFilmyViewController {
 
     @FXML
     void databazaFilmovActionButton(ActionEvent event) {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/FilmyView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/FilmyView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -68,7 +69,7 @@ public class VideneFilmyViewController {
 
     @FXML
     void mojeZoznamyActionButton(ActionEvent event) {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/View.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/View.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -91,7 +92,7 @@ public class VideneFilmyViewController {
 
     @FXML
     void statistikaActionButton(ActionEvent event) {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/StatistikaView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/StatistikaView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -122,7 +123,7 @@ public class VideneFilmyViewController {
 
     private void nacitajVidenyFilm(VidenyFilm videnyFilm){
         // nacita okno filmyVZoznameView
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/infoOVidenomFilmeView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/infoOVidenomFilmeView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {

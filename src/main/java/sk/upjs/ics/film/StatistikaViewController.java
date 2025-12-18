@@ -17,6 +17,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.LanguageLoader;
 import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.security.Auth;
 import sk.upjs.ics.videnyFilm.VidenyFilm;
@@ -92,7 +93,7 @@ public class StatistikaViewController {
 
     @FXML
     void databazaFilmovActionButton(ActionEvent event) {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/FilmyView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/FilmyView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -116,7 +117,7 @@ public class StatistikaViewController {
     @FXML
     void mojeZoznamyActionButton(ActionEvent event) {
         // otvori okno moje zoznamy
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/View.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/View.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {
@@ -140,7 +141,7 @@ public class StatistikaViewController {
     @FXML
     void videneFilmyActionButton(ActionEvent event) {
         // spusti okno videneFilmyView
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/VideneFilmyView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/videnyFilm/VideneFilmyView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {

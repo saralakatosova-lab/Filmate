@@ -45,3 +45,98 @@
     -fx-text-background-color: #E3EDF2;
     -fx-text-fill: white;
 }
+
+#vbox {
+    -fx-background-color: #eef4f7;
+}
+
+.ikonli-font-icon {
+    -fx-icon-color: #0a0d25;
+}
+
+.text-field {
+    -fx-background-color: #eef4f7;
+    -fx-text-fill: #0a0d25;
+}
+
+.text-area .content {
+    -fx-background-color: #eef4f7;
+}
+
+.text-area {
+    -fx-text-fill: #0a0d25;
+}
+
+.combo-box {
+    -fx-background-color: #eef4f7;
+    -fx-text-fill: #0a0d25;
+}
+
+.combo-box > .list-cell {
+    -fx-text-fill: #0a0d25;
+}
+
+.combo-box .arrow {
+    -fx-background-color: #4E7D96;
+}
+
+.combo-box:hover {
+    -fx-background-color: #dde9ef;
+}
+
+.check-box {
+    -fx-text-fill: #0a0d25;
+}
+
+.check-box .box {
+    -fx-background-color: #eef4f7;
+    -fx-border-color: #4E7D96;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #dde9ef;
+    -fx-border-color: #4E7D96;
+}
+
+.check-box:selected .mark {
+    -fx-background-color: #0a0d25;
+}
+
+.check-box:hover .box {
+    -fx-background-color: #4E7D96;
+}
+
+.chart-pie-label {
+    -fx-fill: #0a0d25;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: #0a0d25;
+}
+
+#hviezdicka .box {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+
+    -fx-background-image: url("star-empty.png");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: contain;
+    -fx-background-position: center;
+
+    -fx-min-width: 24;
+    -fx-min-height: 24;
+}
+
+#hviezdicka:selected .box {
+    -fx-background-image: url("star-filled.png");
+}
+
+#hviezdicka .mark {
+    -fx-background-color: transparent;
+}
+
+#hviezdicka:hover .box {
+    -fx-background-image: url("star-hover.png");
+}

@@ -13,6 +13,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.util.StringConverter;
 import sk.upjs.ics.Factory;
+import sk.upjs.ics.LanguageLoader;
 import sk.upjs.ics.StyleLoader;
 import sk.upjs.ics.film.Film;
 import sk.upjs.ics.film.FilmDao;
@@ -105,7 +106,7 @@ public class NovyZoznamViewController {
 
     @FXML
     void pridanieNovehoFilmuActionButton(ActionEvent event) {
-        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/NovyFilmView.fxml"));
+        var loader = new FXMLLoader(getClass().getResource("/sk/upjs/ics/film/NovyFilmView.fxml"), LanguageLoader.getBundle());
 
         Parent pane;
         try {

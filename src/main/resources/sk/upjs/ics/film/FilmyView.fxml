@@ -13,22 +13,22 @@
     <bottom>
         <HBox alignment="CENTER" prefHeight="39.0" prefWidth="600.0" BorderPane.alignment="CENTER">
             <children>
-                <Button fx:id="mojeZoznamyButton" alignment="CENTER" mnemonicParsing="false" onAction="#mojeZoznamyActionButton" text="Moje zoznamy" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="mojeZoznamyButton" alignment="CENTER" mnemonicParsing="false" onAction="#mojeZoznamyActionButton" text="%main.nav.myLists" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets right="20.0" />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="databazaFilmovButton" alignment="CENTER" mnemonicParsing="false" text="Databáza filmov" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="databazaFilmovButton" alignment="CENTER" mnemonicParsing="false" text="%main.nav.movieDatabase" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="videneFilmyButton" alignment="CENTER" mnemonicParsing="false" onAction="#videneFilmyActionButton" text="Videné filmy" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="videneFilmyButton" alignment="CENTER" mnemonicParsing="false" onAction="#videneFilmyActionButton" text="%main.nav.watchedMovies" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets left="20.0" />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="statistikaButton" alignment="CENTER" minWidth="-Infinity" mnemonicParsing="false" onAction="#statistikaActionButton" text="Štatistika" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="statistikaButton" alignment="CENTER" minWidth="-Infinity" mnemonicParsing="false" onAction="#statistikaActionButton" text="%main.nav.statistics" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets left="20.0" />
                     </HBox.margin>
@@ -39,25 +39,25 @@
     <center>
         <ListView fx:id="databazaFilmovListView" onMouseClicked="#onFilmClicked" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
     </center>
-   <top>
-      <VBox prefHeight="65.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
-         <children>
-              <HBox alignment="CENTER" prefHeight="40.0" prefWidth="600.0" spacing="20">
-                  <children>
-                      <Label text="Databáza filmov" />
-                      <Button fx:id="novyFilmButton" onAction="#novyFilmButtonAction" text="Nový film" textAlignment="CENTER" HBox.hgrow="ALWAYS" />
-                  </children>
-              </HBox>
-            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0">
-               <children>
-                  <ComboBox fx:id="kategoriaComboBox" onAction="#onKategoriaAction" prefWidth="150.0" promptText="-Vyberte kategóriu-" />
-                  <ComboBox fx:id="hodnotaComboBox" onAction="#onHodnotaAction" prefWidth="150.0" promptText="- Vyberte hodnotu -" disable="true" />
-               </children>
-            </HBox>
-         </children>
-         <padding>
-            <Insets bottom="10.0" top="10.0" />
-         </padding>
-      </VBox>
-   </top>
+    <top>
+        <VBox prefHeight="65.0" prefWidth="100.0" spacing="10.0" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER" prefHeight="40.0" prefWidth="600.0" spacing="20">
+                    <children>
+                        <Label text="%movies.db.title" />
+                        <Button fx:id="novyFilmButton" onAction="#novyFilmButtonAction" text="%movies.db.newMovie" textAlignment="CENTER" HBox.hgrow="ALWAYS" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+                    <children>
+                        <ComboBox fx:id="kategoriaComboBox" onAction="#onKategoriaAction" prefWidth="150.0" promptText="%movies.db.selectCategory" />
+                        <ComboBox fx:id="hodnotaComboBox" onAction="#onHodnotaAction" prefWidth="150.0" promptText="%movies.db.selectValue" disable="true" />
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets bottom="10.0" top="10.0" />
+            </padding>
+        </VBox>
+    </top>
 </BorderPane>
