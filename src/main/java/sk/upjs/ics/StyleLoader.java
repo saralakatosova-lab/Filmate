@@ -10,8 +10,9 @@ import java.util.Objects;
 
 public class StyleLoader {
 
-    private static final String LIGHT_CSS = "/sk/upjs/ics/light.css"; // alebo /sk/upjs/ics/light.css
-    private static final String DARK_CSS  = "/sk/upjs/ics/dark.css";  // alebo /sk/upjs/ics/dark.css
+    // cesty k CSS súborom
+    private static final String LIGHT_CSS = "/sk/upjs/ics/light.css";
+    private static final String DARK_CSS  = "/sk/upjs/ics/dark.css";
 
     public static void apply(Scene scene) {
         scene.getStylesheets().clear();
