@@ -404,8 +404,9 @@ public class NovyFilmViewController {
             return;
         }
 
+        int rok;
         try {
-            int value = Integer.parseInt(rokVydaniaTextField.getText());
+            rok = Integer.parseInt(rokVydaniaTextField.getText());
         } catch (NumberFormatException e) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Chyba");
@@ -415,9 +416,18 @@ public class NovyFilmViewController {
             return;
         }
 
+        if(filmDao.najdiPodlaNazvuARoku(nazovFilmuTextField.getText(),rok) != null){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Nie je možné uložiť!");
+            alert.setContentText("Film so zadaným názvom a rokom sa už nachádza v databáze.");
+            alert.show();
+            return;
+        }
+
         try {
             String[] cas = dlzkaFilmuTextView.getText().split(":");
-            if (cas.length != 2) {
+            if (cas.length != 2 || cas[0].length() != 2 || cas[1].length() != 2) {
                 throw new IllegalArgumentException();
             }
 
@@ -436,7 +446,6 @@ public class NovyFilmViewController {
             alert.show();
             return;
         }
-
 
         var filmik = new Film();
         filmik.setNazov(nazovFilmuTextField.getText());

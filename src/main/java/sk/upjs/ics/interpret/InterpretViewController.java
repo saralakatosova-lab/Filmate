@@ -34,6 +34,16 @@ public class InterpretViewController {
             alert.showAndWait();
             return;
         }
+
+        if(interpretDao.najdiInterpreta(menoTextField.getText(), priezviskoTextField.getText()) == null){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Chyba");
+            alert.setHeaderText("Nie je možné uložiť!");
+            alert.setContentText("Používateľ so zadaným menom a priezviskom už je v databáze.");
+            alert.showAndWait();
+            return;
+        }
+
         Interpret interpret = new Interpret();
         interpret.setMeno(menoTextField.getText());
         interpret.setPriezvisko(priezviskoTextField.getText());

@@ -63,7 +63,7 @@ public class PridanieVidenehoFilmuViewController {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Chyba");
             alert.setHeaderText("Dátum pozretia filmu je nesprávny!");
-            alert.setContentText("Nemôžeš uložiť videný film do budúcnosti :D");
+            alert.setContentText("Nemôžeš uložiť, že si film videl v budúcnosti :D");
             alert.show();
             return;
         }

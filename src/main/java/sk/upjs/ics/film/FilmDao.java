@@ -9,6 +9,7 @@ public interface FilmDao {
     List<Film> findAll();
     List<Film> najdiVsetkyZoZoznamu(Long zoznamId);
     Film najdiPodlaId(Long idFilmu);
+    Film najdiPodlaNazvuARoku(String nazov, Integer rok);
     List<Film> najdiVsetkyFilmyUlozeneVZoznamochPouzivatela(Long pouzivatelId);
 
     List<Film> filtrujPodlaZanerId(Long zanerId);
