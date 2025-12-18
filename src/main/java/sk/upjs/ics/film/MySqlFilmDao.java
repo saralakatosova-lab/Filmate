@@ -4,7 +4,6 @@ import org.springframework.jdbc.core.JdbcOperations;
 import org.springframework.jdbc.core.ResultSetExtractor;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
-import sk.upjs.ics.interpretVoFilme.InterpretVoFilme;
 
 import java.sql.PreparedStatement;
 import java.sql.Statement;
@@ -35,9 +34,6 @@ public class MySqlFilmDao implements FilmDao{
     @Override
     public void vytvorFilm(Film film) {
         var query = "INSERT INTO film(nazov, rok_vydania, dlzka_filmu, zaner_id, krajina_povodu_id) " + "VALUES(?,?,?,?,?)";
-//        if(film.getId() != null){
-//            throw new IllegalArgumentException("Film id is already set.");
-//        }
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
         jdbcOperations.update(connection->{
@@ -69,6 +65,16 @@ public class MySqlFilmDao implements FilmDao{
     @Override
     public Film najdiPodlaId(Long idFilmu) {
         return (jdbcOperations.query(selectFilmyQuery+" WHERE f.id = ?", resultSetExtractor, idFilmu)).getFirst();
+    }
+
+    @Override
+    public Film najdiPodlaNazvuARoku(String nazov, Integer rok) {
+        List<Film> films = jdbcOperations.query(selectFilmyQuery+" WHERE f.nazov = ? AND f.rok_vydania = ?", resultSetExtractor, nazov, rok);
+        if(films == null || films.isEmpty()){
+            return null;
+        } else {
+            return films.getFirst();
+        }
     }
 
     @Override

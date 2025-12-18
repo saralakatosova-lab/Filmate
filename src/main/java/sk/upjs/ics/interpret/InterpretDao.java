@@ -7,4 +7,5 @@ public interface InterpretDao {
 
     List<Interpret> findAll();
     Interpret findById(Long idInterpreta);
+    Interpret najdiInterpreta(String meno, String priezvisko);
 }

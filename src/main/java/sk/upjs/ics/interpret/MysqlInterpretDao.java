@@ -51,4 +51,16 @@ public class MysqlInterpretDao implements InterpretDao{
     public Interpret findById(Long idInterpreta) {
         return jdbcOperations.query(queryInterpret +" WHERE id = ?" ,resultSetExtractor, idInterpreta).getFirst();
     }
+
+    @Override
+    public Interpret najdiInterpreta(String meno, String priezvisko) {
+        List<Interpret> i = jdbcOperations.query(queryInterpret +" WHERE meno = ? AND priezvisko = ?" ,resultSetExtractor, meno,priezvisko);
+        if(i == null || i.isEmpty()){
+            return null;
+        }else {
+            return i.getFirst();
+        }
+    }
+
+
 }

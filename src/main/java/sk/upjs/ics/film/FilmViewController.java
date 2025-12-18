@@ -272,7 +272,6 @@ public class FilmViewController {
     void initialize(){
         databazaFilmovButton.setDisable(true);
 
-
         kategoriaComboBox.getItems().clear();
         ObservableList<String> kategorie = FXCollections.observableArrayList();
         kategorie.add("-Vyberte kategóriu-");
@@ -280,7 +279,6 @@ public class FilmViewController {
         kategorie.add("Krajina pôvodu");
         kategorie.add("Rok vydania");
         kategorie.add("Žáner");
-
         kategoriaComboBox.setItems(kategorie);
 
         databazaFilmovListView.setCellFactory(param -> new ListCell<>() {
