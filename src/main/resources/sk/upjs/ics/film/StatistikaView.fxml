@@ -17,22 +17,22 @@
     <bottom>
         <HBox alignment="CENTER" prefHeight="39.0" prefWidth="600.0" BorderPane.alignment="CENTER">
             <children>
-                <Button fx:id="mojeZoznamyButton" alignment="CENTER" mnemonicParsing="false" onAction="#mojeZoznamyActionButton" text="Moje zoznamy" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="mojeZoznamyButton" alignment="CENTER" mnemonicParsing="false" onAction="#mojeZoznamyActionButton" text="%main.nav.myLists" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets right="20.0" />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="databazaFilmovButton" alignment="CENTER" mnemonicParsing="false" onAction="#databazaFilmovActionButton" text="Databáza filmov" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="databazaFilmovButton" alignment="CENTER" mnemonicParsing="false" onAction="#databazaFilmovActionButton" text="%main.nav.movieDatabase" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="videneFilmyButton" alignment="CENTER" mnemonicParsing="false" onAction="#videneFilmyActionButton" text="Videné filmy" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="videneFilmyButton" alignment="CENTER" mnemonicParsing="false" onAction="#videneFilmyActionButton" text="%main.nav.watchedMovies" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets left="20.0" />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="statistikaButton" alignment="CENTER" minWidth="-Infinity" mnemonicParsing="false" text="Štatistika" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="statistikaButton" alignment="CENTER" minWidth="-Infinity" mnemonicParsing="false" text="%main.nav.statistics" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets left="20.0" />
                     </HBox.margin>
@@ -40,61 +40,61 @@
             </children>
         </HBox>
     </bottom>
-   <top>
-      <VBox prefHeight="80.0" prefWidth="100.0" BorderPane.alignment="CENTER">
-         <children>
-              <HBox alignment="CENTER" prefHeight="40.0" prefWidth="600.0" spacing="15.0">
-                  <children>
-                      <Label text="Štatistika videných filmov" />
-                  </children>
-              </HBox>
-            <HBox fx:id="dodatok" alignment="CENTER" prefHeight="40.0" prefWidth="200.0" spacing="15.0">
-               <children>
-                  <Label text="za rok" />
-                    <ComboBox fx:id="vyberRokComboBox" onAction="#onVyberRokAction" prefHeight="25.0" prefWidth="81.0" />
-               </children>
-            </HBox>
-         </children>
-      </VBox>
-   </top>
-   <center>
-      <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <content>
-              <VBox id="vbox" fx:id="statistikaVBox" alignment="CENTER" spacing="20">
-               <children>
-                  <Label text="Celková štatistika za rok" />
-                  <HBox alignment="CENTER" prefHeight="25.0" prefWidth="200.0" spacing="20.0">
-                     <children>
-                        <Label fx:id="pocetPozretychFilmovLabel" text="Label" />
-                        <Label fx:id="pocetMinutLabel" text="Label" />
-                     </children>
-                  </HBox>
-                  <Label text="Mesačná štatistika" />
-                  <HBox fx:id="hboxGrafy" alignment="CENTER">
-                     <children>
-                        <BarChart fx:id="pocetPozretychFilmovChart">
-                          <xAxis>
-                            <CategoryAxis fx:id="xFilmy" side="BOTTOM" />
-                          </xAxis>
-                          <yAxis>
-                            <NumberAxis fx:id="yFilmy" side="LEFT" />
-                          </yAxis>
-                        </BarChart>
-                        <BarChart fx:id="pocetPozretychMinutChart">
-                          <xAxis>
-                            <CategoryAxis side="BOTTOM" fx:id="xMinuty" />
-                          </xAxis>
-                          <yAxis>
-                            <NumberAxis side="LEFT" fx:id="yMinuty" />
-                          </yAxis>
-                        </BarChart>
-                     </children>
-                  </HBox>
-                  <PieChart id="pie-chart" fx:id="zanreChart" />
-                  <PieChart id="pie-chart" fx:id="krajinyChart" />
-                  <PieChart id="pie-chart" fx:id="filmyChart" />
-               </children></VBox>
-         </content>
-      </ScrollPane>
-   </center>
+    <top>
+        <VBox prefHeight="80.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+            <children>
+                <HBox alignment="CENTER" prefHeight="40.0" prefWidth="600.0" spacing="15.0">
+                    <children>
+                        <Label text="%stats.title" />
+                    </children>
+                </HBox>
+                <HBox fx:id="dodatok" alignment="CENTER" prefHeight="40.0" prefWidth="200.0" spacing="15.0">
+                    <children>
+                        <Label text="%stats.forYear" />
+                        <ComboBox fx:id="vyberRokComboBox" onAction="#onVyberRokAction" prefHeight="25.0" prefWidth="81.0" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <content>
+                <VBox id="vbox" fx:id="statistikaVBox" alignment="CENTER" spacing="20">
+                    <children>
+                        <Label text="%stats.totalForYear" />
+                        <HBox alignment="CENTER" prefHeight="25.0" prefWidth="200.0" spacing="20.0">
+                            <children>
+                                <Label fx:id="pocetPozretychFilmovLabel" text="Label" />
+                                <Label fx:id="pocetMinutLabel" text="Label" />
+                            </children>
+                        </HBox>
+                        <Label text="%stats.monthly" />
+                        <HBox fx:id="hboxGrafy" alignment="CENTER">
+                            <children>
+                                <BarChart fx:id="pocetPozretychFilmovChart">
+                                    <xAxis>
+                                        <CategoryAxis fx:id="xFilmy" side="BOTTOM" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis fx:id="yFilmy" side="LEFT" />
+                                    </yAxis>
+                                </BarChart>
+                                <BarChart fx:id="pocetPozretychMinutChart">
+                                    <xAxis>
+                                        <CategoryAxis side="BOTTOM" fx:id="xMinuty" />
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis side="LEFT" fx:id="yMinuty" />
+                                    </yAxis>
+                                </BarChart>
+                            </children>
+                        </HBox>
+                        <PieChart id="pie-chart" fx:id="zanreChart" />
+                        <PieChart id="pie-chart" fx:id="krajinyChart" />
+                        <PieChart id="pie-chart" fx:id="filmyChart" />
+                    </children></VBox>
+            </content>
+        </ScrollPane>
+    </center>
 </BorderPane>

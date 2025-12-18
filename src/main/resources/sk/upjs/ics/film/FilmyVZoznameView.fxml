@@ -10,72 +10,72 @@
 <?import javafx.scene.layout.VBox?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sk.upjs.ics.film.FilmyVZoznameViewController">
-   <center>
-      <ScrollPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <content>
-            <VBox id="vbox" fx:id="filmyVBox" prefHeight="318.0" prefWidth="597.0" />
-         </content>
-      </ScrollPane>
-   </center>
-   <top>
-      <VBox prefHeight="90.0" prefWidth="600.0" BorderPane.alignment="CENTER" >
-         <children>
-            <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="600.0">
-               <children>
-                  <Button fx:id="spatButton" mnemonicParsing="false" onAction="#spatActionButton" text="Späť">
-                     <HBox.margin>
+    <center>
+        <ScrollPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+            <content>
+                <VBox id="vbox" fx:id="filmyVBox" prefHeight="318.0" prefWidth="597.0" />
+            </content>
+        </ScrollPane>
+    </center>
+    <top>
+        <VBox prefHeight="90.0" prefWidth="600.0" BorderPane.alignment="CENTER" >
+            <children>
+                <HBox alignment="CENTER_RIGHT" prefHeight="40.0" prefWidth="600.0">
+                    <children>
+                        <Button fx:id="spatButton" mnemonicParsing="false" onAction="#spatActionButton" text="%button.back">
+                            <HBox.margin>
+                                <Insets right="10.0" />
+                            </HBox.margin>
+                        </Button>
+                        <Button fx:id="zdielatZoznamButton" mnemonicParsing="false" onAction="#zdielatZoznamActionButton" text="%list.share">
+                            <HBox.margin>
+                                <Insets right="10.0" />
+                            </HBox.margin>
+                        </Button>
+                    </children>
+                </HBox>
+                <Label fx:id="nazovZoznamuLabel" text="%list.detail.name">
+                    <VBox.margin>
+                        <Insets left="10.0" />
+                    </VBox.margin>
+                </Label>
+                <Label fx:id="popisLabel" text="%list.detail.description">
+                    <VBox.margin>
+                        <Insets left="10.0" top="10.0" />
+                    </VBox.margin>
+                </Label>
+                <Label fx:id="vlastnikLabel" text="%list.detail.owner">
+                    <VBox.margin>
+                        <Insets left="10.0" top="10.0" bottom="10.0"/>
+                    </VBox.margin>
+                </Label>
+            </children>
+        </VBox>
+    </top>
+    <bottom>
+        <HBox alignment="CENTER" prefHeight="40.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+            <children>
+                <Label text="%list.detail.addMovie">
+                    <HBox.margin>
+                        <Insets left="10.0" right="10.0" />
+                    </HBox.margin>
+                </Label>
+                <ComboBox fx:id="filmComboBox" onAction="#onFilmComboBox" prefHeight="26.0" prefWidth="320.0">
+                    <HBox.margin>
                         <Insets right="10.0" />
-                     </HBox.margin>
-                  </Button>
-                  <Button fx:id="zdielatZoznamButton" mnemonicParsing="false" onAction="#zdielatZoznamActionButton" text="Zdieľať zoznam">
-                     <HBox.margin>
+                    </HBox.margin>
+                </ComboBox>
+                <Button fx:id="potvrdeniePridaniaFilmuButton" mnemonicParsing="false" onAction="#PotvrditPridanieActionButton">
+                    <HBox.margin>
                         <Insets right="10.0" />
-                     </HBox.margin>
-                  </Button>
-               </children>
-            </HBox>
-            <Label fx:id="nazovZoznamuLabel" text="Názov zoznamu">
-               <VBox.margin>
-                  <Insets left="10.0" />
-               </VBox.margin>
-            </Label>
-            <Label fx:id="popisLabel" text="Popis">
-               <VBox.margin>
-                  <Insets left="10.0" top="10.0" />
-               </VBox.margin>
-            </Label>
-            <Label fx:id="vlastnikLabel" text="Popis">
-               <VBox.margin>
-                  <Insets left="10.0" top="10.0" bottom="10.0"/>
-               </VBox.margin>
-            </Label>
-         </children>
-      </VBox>
-   </top>
-   <bottom>
-      <HBox alignment="CENTER" prefHeight="40.0" prefWidth="600.0" BorderPane.alignment="CENTER">
-         <children>
-            <Label text="Pridať film">
-               <HBox.margin>
-                  <Insets left="10.0" right="10.0" />
-               </HBox.margin>
-            </Label>
-            <ComboBox fx:id="filmComboBox" onAction="#onFilmComboBox" prefHeight="26.0" prefWidth="320.0">
-               <HBox.margin>
-                  <Insets right="10.0" />
-               </HBox.margin>
-            </ComboBox>
-            <Button fx:id="potvrdeniePridaniaFilmuButton" mnemonicParsing="false" onAction="#PotvrditPridanieActionButton">
-               <HBox.margin>
-                  <Insets right="10.0" />
-               </HBox.margin>
-            </Button>
-            <Button fx:id="pridatNovyFilmButton" mnemonicParsing="false" onAction="#PridatNovyFilmActionButton" text="Pridať nový">
-               <HBox.margin>
-                  <Insets right="10.0" />
-               </HBox.margin>
-            </Button>
-         </children>
-      </HBox>
-   </bottom>
+                    </HBox.margin>
+                </Button>
+                <Button fx:id="pridatNovyFilmButton" mnemonicParsing="false" onAction="#PridatNovyFilmActionButton" text="%list.detail.addNew">
+                    <HBox.margin>
+                        <Insets right="10.0" />
+                    </HBox.margin>
+                </Button>
+            </children>
+        </HBox>
+    </bottom>
 </BorderPane>

@@ -8,22 +8,22 @@
     <bottom>
         <HBox alignment="CENTER" prefHeight="39.0" prefWidth="600.0" BorderPane.alignment="CENTER">
             <children>
-                <Button fx:id="mojeZoznamyButton" alignment="CENTER" mnemonicParsing="false" onAction="#mojeZoznamyActionButton" text="Moje zoznamy" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="mojeZoznamyButton" alignment="CENTER" mnemonicParsing="false" onAction="#mojeZoznamyActionButton" text="%main.nav.myLists" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets right="20.0" />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="databazaFilmovButton" alignment="CENTER" mnemonicParsing="false" onAction="#databazaFilmovActionButton" text="Databáza filmov" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="databazaFilmovButton" alignment="CENTER" mnemonicParsing="false" onAction="#databazaFilmovActionButton" text="%main.nav.movieDatabase" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="videneFilmyButton" alignment="CENTER" mnemonicParsing="false" text="Videné filmy" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="videneFilmyButton" alignment="CENTER" mnemonicParsing="false" text="%main.nav.watchedMovies" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets left="20.0" />
                     </HBox.margin>
                 </Button>
-                <Button fx:id="statistikaButton" alignment="CENTER" minWidth="-Infinity" mnemonicParsing="false" onAction="#statistikaActionButton" text="Štatistika" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+                <Button fx:id="statistikaButton" alignment="CENTER" minWidth="-Infinity" mnemonicParsing="false" onAction="#statistikaActionButton" text="%main.nav.statistics" textAlignment="CENTER" HBox.hgrow="ALWAYS">
                     <HBox.margin>
                         <Insets left="20.0" />
                     </HBox.margin>
@@ -34,16 +34,16 @@
     <top>
         <HBox alignment="CENTER" prefHeight="40.0" prefWidth="100.0" BorderPane.alignment="CENTER">
             <children>
-                <Label text="Pozreté filmy" />
+                <Label text="%watched.list.title" />
             </children>
         </HBox>
     </top>
-   <center>
-      <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
-         <children>
-              <Label fx:id="hlaskaLabel" alignment="CENTER" prefHeight="25.0" prefWidth="200.0" text="Zatial ziadne videne filmy" visible="false" />
-              <ListView fx:id="pozreteFilmyListView" onMouseClicked="#onVideneFilmyClicked" prefHeight="346.0" prefWidth="600.0" VBox.vgrow="ALWAYS" />
-         </children>
-      </VBox>
-   </center>
+    <center>
+        <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" BorderPane.alignment="CENTER">
+            <children>
+                <Label fx:id="hlaskaLabel" alignment="CENTER" prefHeight="25.0" prefWidth="200.0" text="%watched.list.empty" visible="false" />
+                <ListView fx:id="pozreteFilmyListView" onMouseClicked="#onVideneFilmyClicked" prefHeight="346.0" prefWidth="600.0" VBox.vgrow="ALWAYS" />
+            </children>
+        </VBox>
+    </center>
 </BorderPane>
