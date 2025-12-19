@@ -35,7 +35,7 @@ public class InterpretViewController {
             return;
         }
 
-        if(interpretDao.najdiInterpreta(menoTextField.getText(), priezviskoTextField.getText()) == null){
+        if(interpretDao.najdiInterpreta(menoTextField.getText(), priezviskoTextField.getText()) != null){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Chyba");
             alert.setHeaderText("Nie je možné uložiť!");
